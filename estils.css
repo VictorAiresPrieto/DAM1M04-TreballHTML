@@ -100,6 +100,7 @@ footer {
     gap: 10px;
     min-width: 300px;
     min-height: 00vh;
+    background-color: var(--negre);
     .links {
         display: flex;
         height: 40px;
@@ -111,8 +112,23 @@ footer {
         overflow-x: hidden;
         overflow-y: auto;
         min-width: 0;
+
+        a {
+            
+        }
+
         &::-webkit-scrollbar {
-            width: 15px;
+            width: 25px;
+            background-color: var(--gris-clar);
+            border-radius: 5px;
+            border-bottom-style: solid;
+            border-left-style: solid;
+            border-bottom-color: var(--gris-fosc);
+            border-left-color: var(--gris-fosc);
+            border-top-style: solid;
+            border-top-color: var(--negre);
+            border-right-style: solid;
+            border-right-color: var(--negre);
         }
 
         &::-webkit-scrollbar-button:single-button {
@@ -127,20 +143,28 @@ footer {
         &::-webkit-scrollbar-button:single-button:vertical:increment:hover {
             background-image: url("assets/botons/arrow-down-hover.svg");
         }
-        &::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
-            background-image: url("assets/botons/arrow-up-hover.svg");
-        }
+        &::-webkit-scrollbar-button:single-button:vertical:increment:active {
+            background-image: url("assets/botons/arrow-down-pressed.svg");
+        } 
         &::-webkit-scrollbar-button:single-button:vertical:decrement {
             background-image: url("assets/botons/arrow-up.svg");
         }
+        &::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
+            background-image: url("assets/botons/arrow-up-hover.svg");
+        }
+        &::-webkit-scrollbar-button:single-button:vertical:decrement:active {
+            background-image: url("assets/botons/arrow-up-pressed.svg");
+        }            
         img {
             display: block;
             height: 40px;
+            filter: grayscale(100%) brightness(80%) contrast(300%) invert();
         }
     }  
     .copy {
         flex-shrink: 0;
         text-align: right;
+        color: var(--groc);
         width: 150px;
         border-left-style: solid;
     }
