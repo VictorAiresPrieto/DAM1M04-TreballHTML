@@ -108,7 +108,7 @@ footer {
         flex-wrap: wrap;
         justify-content: space-evenly;
         align-items: center;
-        gap: 0px 10px;
+        gap: 0px 30px;
         overflow-x: hidden;
         overflow-y: auto;
         min-width: 0;
@@ -121,14 +121,6 @@ footer {
             width: 25px;
             background-color: var(--gris-clar);
             border-radius: 5px;
-            border-bottom-style: solid;
-            border-left-style: solid;
-            border-bottom-color: var(--gris-fosc);
-            border-left-color: var(--gris-fosc);
-            border-top-style: solid;
-            border-top-color: var(--negre);
-            border-right-style: solid;
-            border-right-color: var(--negre);
         }
 
         &::-webkit-scrollbar-button:single-button {
