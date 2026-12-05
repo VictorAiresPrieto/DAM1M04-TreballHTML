@@ -109,13 +109,10 @@ footer {
         justify-content: space-evenly;
         align-items: center;
         gap: 0px 30px;
+        padding-right: 10px;
         overflow-x: hidden;
         overflow-y: auto;
         min-width: 0;
-
-        a {
-            
-        }
 
         &::-webkit-scrollbar {
             width: 25px;
