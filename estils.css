@@ -993,7 +993,7 @@ footer {
 .cronologia__fet::before {
     content: "";
     position: absolute;
-    left: -40px;                              /* Surt cap a l'esquerra, damunt la línia */
+    left: -43px;                              /* Surt cap a l'esquerra, damunt la línia */
     top: 6px;
     width: 20px;
     height: 20px;
@@ -1023,8 +1023,10 @@ footer {
 
 /* ----------------------------------------------------------
    DISCOS AMB TEXT REVELAT (.discs i .disc)
-   Cada disc és un <figure>. El text (.disc__historia) està
-   amagat a sota i puja en passar el ratolí o en enfocar.
+   Per defecte (mòbil i tauleta tàctil): la caràtula i, a sota,
+   el text sempre visible. Així no depèn del "hover".
+   En dispositius amb ratolí, el text es revela damunt la caràtula.
+   Tot va acotat a ".discs" perquè no xoqui amb ".disc" de Música.
    ---------------------------------------------------------- */
 .discs {
     padding: 56px 0;
@@ -1044,174 +1046,122 @@ footer {
     line-height: 1.4;
 }
 
-/* Graella de discos: 1 columna en mòbil */
+/* Graella: 1 columna en mòbil.
+   minmax(0, 1fr) evita que el text ampliï la columna i trenqui la pàgina */
 .discs__graella {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
 }
 
 /* Tauleta: 2 columnes */
 @media (min-width: 600px) {
     .discs__graella {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 /* Escriptori: 3 columnes */
 @media (min-width: 992px) {
     .discs__graella {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-/* Contenidor de cada disc */
-.disc {
-    position: relative;                       /* Perquè el text es col·loqui a dins del disc */
-    aspect-ratio: 1 / 1;                      /* Sempre quadrat, com una caràtula */
-    overflow: hidden;                         /* El text amagat no es veu fora del quadrat */
+/* Targeta de cada disc (versió tàctil: caràtula a dalt, text a sota) */
+.discs .disc {
+    position: relative;
+    overflow: hidden;
     background-color: var(--negre);
     border: 3px solid var(--groc);
     border-radius: 10px;
-    cursor: pointer;
 }
 
-/* Caràtula: omple tot el quadrat sense deformar-se */
-.disc img {
+/* Caràtula quadrada */
+.discs .disc img {
     display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     transition: filter 0.4s ease;
 }
 
-/* Text de la història: ocupa tot el disc, però està desplaçat cap avall (amagat) */
-.disc__historia {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px;
-    background-color: rgba(0, 0, 0, 0.88);
-    opacity: 0;                               /* Invisible per defecte */
-    transform: translateY(100%);              /* Fora del quadrat (a baix) */
-    transition: transform 0.4s ease, opacity 0.4s ease;
+/* Text de la història: visible sota la caràtula */
+.discs .disc__historia {
+    padding: 16px;
 }
 
-/* REVELAR EL TEXT: ratolí (hover), teclat o toc (focus) */
-.disc:hover .disc__historia,
-.disc:focus-within .disc__historia,
-.disc:focus .disc__historia {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* La caràtula s'enfosqueix lleugerament mentre es mostra el text */
-.disc:hover img,
-.disc:focus img {
-    filter: brightness(0.4);
-}
-
-/* Contorn blanc visible quan s'arriba al disc amb el teclat */
-.disc:focus-visible {
-    outline: 3px solid var(--blanc);
-    outline-offset: 3px;
-}
-
-.disc__historia h3 {
+.discs .disc__historia h3 {
     color: var(--groc);
     font-size: 1.6rem;
 }
 
-.disc__any {
-    margin-bottom: 10px;
+.discs .disc__any {
+    display: block;
+    margin-bottom: 8px;
     color: var(--groc-taronja);
     font-size: 1.1rem;
 }
 
-.disc__historia p {
+.discs .disc__historia p {
     font-size: 1.05rem;
     line-height: 1.4;
 }
 
-/* DISPOSITIUS TÀCTILS: sense ratolí no hi ha "hover",
-   així que el text es mostra sempre sota la caràtula. */
-@media (hover: none) {
-    .disc {
-        aspect-ratio: auto;                   /* Ja no és quadrat: creix segons el text */
-        overflow: visible;
+/* Contorn blanc quan s'arriba al disc amb el teclat */
+.discs .disc:focus-visible {
+    outline: 3px solid var(--blanc);
+    outline-offset: 3px;
+}
+
+/* ----- DISPOSITIUS AMB RATOLÍ: el text es revela damunt la caràtula -----
+   (hover: hover) i (pointer: fine) només es compleixen amb ratolí o trackpad.
+   Així el mòbil i l'iPad sense ratolí no entren aquí. */
+@media (hover: hover) and (pointer: fine) {
+    .discs .disc {
+        aspect-ratio: 1 / 1;                  /* Quadrat, com una caràtula */
+        cursor: pointer;
     }
 
-    .disc img {
-        aspect-ratio: 1 / 1;
-        border-radius: 7px 7px 0 0;
+    .discs .disc img {
+        height: 100%;
+        aspect-ratio: auto;
     }
 
-    .disc__historia {
-        position: static;                     /* Passa a estar sota la imatge, no a sobre */
+    /* El text tapa la caràtula, però està amagat a baix */
+    .discs .disc__historia {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 16px;
+        overflow-y: auto;                     /* Si el text és llarg, es pot desplaçar */
+        background-color: rgba(0, 0, 0, 0.88);
+        opacity: 0;
+        transform: translateY(100%);
+        transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .discs .disc__historia h3 {
+        font-size: 1.4rem;
+    }
+
+    .discs .disc__historia p {
+        font-size: 0.95rem;
+        line-height: 1.3;
+    }
+
+    /* Revelar el text: ratolí o teclat */
+    .discs .disc:hover .disc__historia,
+    .discs .disc:focus-within .disc__historia {
         opacity: 1;
-        transform: none;
-        background-color: var(--negre);
-    }
-}
-
-/* ----------------------------------------------------------
-   ANIMACIONS AMB @keyframes
-   ---------------------------------------------------------- */
-
-/* Zoom lent d'anada i tornada: imatges del carrusel */
-@keyframes zoom-lent {
-    from { transform: scale(1); }
-    to   { transform: scale(1.12); }
-}
-
-/* Pols: un anell groc que creix i s'esvaeix al voltant del punt */
-@keyframes pols {
-    0%   { box-shadow: 0 0 0 0 rgba(255, 238, 0, 0.7); }
-    100% { box-shadow: 0 0 0 16px rgba(255, 238, 0, 0); }
-}
-
-/* Aparició: el fet surt de baix amb un fos d'opacitat */
-@keyframes entrada {
-    from { opacity: 0; transform: translateY(40px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-/* L'últim punt de la cronologia (el present) pulsa sense parar */
-.cronologia__fet:last-child::before {
-    animation: pols 1.8s ease-out infinite;
-}
-
-/* Cada fet de la cronologia apareix mentre es fa scroll.
-   Només s'aplica en navegadors que suporten animacions lligades al scroll;
-   als altres, els fets simplement es veuen sempre. */
-@supports (animation-timeline: view()) {
-    .cronologia__fet {
-        animation: entrada linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 60%;
-    }
-}
-
-/* ----------------------------------------------------------
-   MENYS MOVIMENT (accessibilitat)
-   Si l'usuari ho ha demanat al sistema, es desactiven les
-   transicions i animacions d'aquesta pàgina.
-   ---------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-    .carrusel__pista,
-    .carrusel__diapositiva,
-    .carrusel__fletxa,
-    .carrusel__punts label,
-    .cronologia__imatge,
-    .disc img,
-    .disc__historia {
-        transition: none;
+        transform: translateY(0);
     }
 
-    .carrusel__diapositiva img,
-    .cronologia__fet,
-    .cronologia__fet:last-child::before {
-        animation: none;
+    /* La caràtula s'enfosqueix mentre es mostra el text */
+    .discs .disc:hover img,
+    .discs .disc:focus-within img {
+        filter: brightness(0.4);
     }
 }
