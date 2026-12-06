@@ -621,30 +621,55 @@ section {
 
         .disc {
             display: flex;
+            position: relative;
+            overflow: clip;
+            overflow-clip-margin: 30px;
             padding: 10px;
             background-color: var(--gris-fosc);
             border-radius: 20px;
             width: 100%;
 
-            img {
+            .pack {
                 position: relative;
-                width: calc(100% / 4);
+                flex: 0 0 25%;
                 left: calc(var(--i) * -10%);
-                aspect-ratio: 1;
-                border-radius: 20px;
-            }
 
-            img:hover {
-                transform: scale(1.1);
+                img {
+                    display: block;
+                    width: 100%;
+                    aspect-ratio: 1;
+                    border-radius: 20px;
+                }
+
+                audio {
+                    position: absolute;
+                    top: 50%;
+                    left: calc(50% - 26px);
+                    transform: translateY(-50%);
+                    clip-path: circle(20px at 26px 50%);
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                    transform-origin: 26px 50%;
+                    transform: translateY(-50%) scale(calc(tan(atan2(4cqw, 40px))));
+                }
+            }
+            .pack:hover {
                 z-index: 1;
-                border-radius: 50%;
-                box-shadow: 0 0 20px 5px var(--groc-clar);
-                mask-image: radial-gradient(transparent 20%, var(--groc-clar) 20%);
-                mask-clip: no-clip;
-                animation: vinilo 4s linear 4;
+
+                img {
+                    transform: scale(1.1);
+                    border-radius: 50%;
+                    box-shadow: 0 0 20px 5px var(--groc-clar);
+                    mask-image: radial-gradient(transparent 20%, var(--groc-clar) 20%);
+                    mask-clip: no-clip;
+                    animation: vinilo 4s linear 4;
+                }
+                audio {
+                    opacity: 1;
+                }
             }
         }
-    }
+    }   
 }
 /* ==========================================================
    PEU DE PÀGINA
