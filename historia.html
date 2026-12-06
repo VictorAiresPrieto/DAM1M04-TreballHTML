@@ -10,10 +10,11 @@
         <title>Metallica-Historia</title>
         <!-- Icona de la pestanya -->
         <link rel="icon" href="assets/imatges/logos/logo-metallica-simple.jpg">
-        <!-- Enllaç al full d'estils -->
+        <!-- Enllaç al full d'estils (el mateix per a totes les pàgines) -->
         <link rel="stylesheet" href="estils.css">
     </head>
     <body>
+
         <!-- ===== HEADER: franja superior amb logotip i menú ===== -->
         <header class="capcalera">
             <!-- .contenidor centra i limita l'amplada; .capcalera__barra col·loca els elements en fila -->
@@ -29,21 +30,18 @@
                      L'id ha de coincidir amb el "for" del label. -->
                 <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
-                <!-- Botó hamburguesa: en clicar-lo marca/desmarca el checkbox de dalt.
-                     Les 3 <span> són les 3 ratlles. Només es veu en mòbil. -->
+                <!-- Botó hamburguesa: marca/desmarca el checkbox. Només es veu en mòbil -->
                 <label for="menu-toggle" class="menu-boto" aria-label="Obrir o tancar el menú">
                     <span></span>
                     <span></span>
                     <span></span>
                 </label>
 
-                <!-- Menú de navegació amb els enllaços a les 5 pàgines.
-                     IMPORTANT: ha d'anar DESPRÉS del checkbox perquè el CSS (~) funcioni. -->
+                <!-- Menú de navegació. Ha d'anar DESPRÉS del checkbox perquè el CSS (~) funcioni -->
                 <nav class="menu" aria-label="Navegació principal">
                     <ul>
-                        <!-- class="activa" + aria-current="page" marquen la pàgina on som.
-                             En cada HTML s'ha de posar NOMÉS al seu propi enllaç. -->
                         <li><a href="index.html">Inici</a></li>
+                        <!-- Pàgina activa: porta "activa" i aria-current -->
                         <li><a class="activa" href="historia.html" aria-current="page">Història</a></li>
                         <li><a href="musica.html">Música</a></li>
                         <li><a href="concerts.html">Concerts</a></li>
@@ -53,9 +51,373 @@
             </div>
         </header>
 
-        <!-- Contingut principal de la pàgina (pendent de fer) -->
         <main>
+
+            <!-- ===== CAPÇALERA DE LA PÀGINA: títol i introducció =====
+                 Només hi ha un <h1> per pàgina. -->
+            <section class="pagina-cap">
+                <div class="contenidor">
+                    <h1>Història</h1>
+                    <p>
+                        Des d'un anunci en una revista local de Los Angeles fins a
+                        omplir estadis arreu del món: així va néixer i créixer Metallica.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===== CARRUSEL D'IMATGES SENSE JAVASCRIPT =====
+                 Com funciona:
+                 1. Hi ha 4 <input type="radio"> amagats, tots amb el mateix name="carrusel".
+                    Només n'hi pot haver un de marcat alhora.
+                 2. Els botons (fletxes i punts) són <label for="..."> que marquen un radio.
+                 3. El CSS fa servir :checked per moure la "pista" (.carrusel__pista) i
+                    mostrar la diapositiva corresponent amb una transició suau.
+                 IMPORTANT: els radios han d'anar ABANS de .carrusel__finestra i .carrusel__punts
+                 perquè els selectors "~" del CSS només miren els germans que venen després. -->
+            <section class="etapes">
+                <div class="contenidor">
+                    <h2>Les etapes del grup</h2>
+
+                    <div class="carrusel">
+
+                        <!-- Els 4 radios. El primer porta "checked": és la diapositiva inicial -->
+                        <input type="radio" name="carrusel" id="slide-1" checked>
+                        <input type="radio" name="carrusel" id="slide-2">
+                        <input type="radio" name="carrusel" id="slide-3">
+                        <input type="radio" name="carrusel" id="slide-4">
+
+                        <!-- Finestra: només deixa veure una diapositiva (la resta queda tallada) -->
+                        <div class="carrusel__finestra">
+
+                            <!-- Pista: fila llarga amb les 4 diapositives. Es desplaça en lateral -->
+                            <div class="carrusel__pista">
+
+                                <!-- Diapositiva 1: Els inicis -->
+                                <figure class="carrusel__diapositiva">
+                                    <img src="assets/imatges/historia/etapa-inicis.jpg"
+                                         alt="Metallica als seus inicis, tocant en un club de Califòrnia">
+                                    <figcaption>
+                                        <h3>Els inicis (1981-1983)</h3>
+                                        <p>De Los Angeles a San Francisco: els primers concerts i la demo que els va donar a conèixer.</p>
+                                    </figcaption>
+                                    <!-- Fletxes: cada una és un label que marca un radio concret.
+                                         Anterior de la 1 = la 4 (el carrusel és circular). -->
+                                    <label for="slide-4" class="carrusel__fletxa carrusel__fletxa--anterior" aria-label="Etapa anterior">&#10094;</label>
+                                    <label for="slide-2" class="carrusel__fletxa carrusel__fletxa--seguent" aria-label="Etapa següent">&#10095;</label>
+                                </figure>
+
+                                <!-- Diapositiva 2: Els clàssics -->
+                                <figure class="carrusel__diapositiva">
+                                    <img src="assets/imatges/historia/etapa-classics.jpg"
+                                         alt="Metallica als anys vuitanta, durant la gira de Master of Puppets">
+                                    <figcaption>
+                                        <h3>Els clàssics (1983-1988)</h3>
+                                        <p>De Kill 'Em All a ...And Justice for All: els discs que van definir el thrash metal.</p>
+                                    </figcaption>
+                                    <label for="slide-1" class="carrusel__fletxa carrusel__fletxa--anterior" aria-label="Etapa anterior">&#10094;</label>
+                                    <label for="slide-3" class="carrusel__fletxa carrusel__fletxa--seguent" aria-label="Etapa següent">&#10095;</label>
+                                </figure>
+
+                                <!-- Diapositiva 3: El gran públic -->
+                                <figure class="carrusel__diapositiva">
+                                    <img src="assets/imatges/historia/etapa-gran-public.jpg"
+                                         alt="Metallica durant la gira del Black Album">
+                                    <figcaption>
+                                        <h3>El gran públic (1991-2003)</h3>
+                                        <p>El Black Album porta el grup als estadis de tot el món i una nova etapa de canvis.</p>
+                                    </figcaption>
+                                    <label for="slide-2" class="carrusel__fletxa carrusel__fletxa--anterior" aria-label="Etapa anterior">&#10094;</label>
+                                    <label for="slide-4" class="carrusel__fletxa carrusel__fletxa--seguent" aria-label="Etapa següent">&#10095;</label>
+                                </figure>
+
+                                <!-- Diapositiva 4: L'actualitat -->
+                                <figure class="carrusel__diapositiva">
+                                    <img src="assets/imatges/historia/etapa-actualitat.jpg"
+                                         alt="Els quatre membres actuals de Metallica a l'escenari">
+                                    <figcaption>
+                                        <h3>L'actualitat (2008-2023)</h3>
+                                        <p>Death Magnetic, Hardwired... to Self-Destruct i 72 Seasons, amb l'alineació actual.</p>
+                                    </figcaption>
+                                    <label for="slide-3" class="carrusel__fletxa carrusel__fletxa--anterior" aria-label="Etapa anterior">&#10094;</label>
+                                    <!-- Següent de la 4 = la 1 (torna a començar) -->
+                                    <label for="slide-1" class="carrusel__fletxa carrusel__fletxa--seguent" aria-label="Etapa següent">&#10095;</label>
+                                </figure>
+
+                            </div>
+                        </div>
+
+                        <!-- Punts de navegació: cada label porta directament a una diapositiva -->
+                        <div class="carrusel__punts">
+                            <label for="slide-1" aria-label="Anar a l'etapa 1: els inicis"></label>
+                            <label for="slide-2" aria-label="Anar a l'etapa 2: els clàssics"></label>
+                            <label for="slide-3" aria-label="Anar a l'etapa 3: el gran públic"></label>
+                            <label for="slide-4" aria-label="Anar a l'etapa 4: l'actualitat"></label>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CRONOLOGIA AMB IMATGES =====
+                 Llista ordenada (<ol>) perquè els fets van en ordre cronològic.
+                 Cada <li> té una imatge de l'etapa i el text del fet. -->
+            <section class="inicis">
+                <div class="contenidor">
+                    <h2>Com va néixer Metallica</h2>
+
+                    <ol class="cronologia">
+
+                        <!-- Fet 1: l'anunci -->
+                        <li class="cronologia__fet">
+                            <img class="cronologia__imatge"
+                                 src="assets/imatges/historia/1981-anunci.jpg"
+                                 alt="Anunci de Lars Ulrich a la revista The Recycler">
+                            <div class="cronologia__text">
+                                <!-- <time datetime="..."> és una data entenedora per als navegadors -->
+                                <time datetime="1981-10">Octubre de 1981</time>
+                                <h3>L'anunci de Lars Ulrich</h3>
+                                <p>
+                                    El bateria danès Lars Ulrich, instal·lat a Califòrnia, publica un
+                                    anunci a la revista local The Recycler per trobar músics amb qui
+                                    tocar heavy metal. James Hetfield, guitarrista i cantant, respon
+                                    a la crida. Així neix Metallica a Los Angeles.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Fet 2: el nom i el primer tema -->
+                        <li class="cronologia__fet">
+                            <img class="cronologia__imatge"
+                                 src="assets/imatges/historia/1982-nom.jpg"
+                                 alt="Primera formació de Metallica amb Dave Mustaine i Ron McGovney">
+                            <div class="cronologia__text">
+                                <time datetime="1982">1982</time>
+                                <h3>El nom i el primer tema</h3>
+                                <p>
+                                    Segons la història més coneguda, el nom Metallica surt d'una llista
+                                    de noms que un amic d'Ulrich, Ron Quintana, recopilava per batejar
+                                    el seu fanzín. Poc després, el grup grava «Hit the Lights» per a la
+                                    compilació Metal Massacre, amb Dave Mustaine a la guitarra solista
+                                    i Ron McGovney al baix.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Fet 3: Cliff Burton -->
+                        <li class="cronologia__fet">
+                            <img class="cronologia__imatge"
+                                 src="assets/imatges/historia/1982-cliff-burton.jpg"
+                                 alt="Cliff Burton tocant el baix">
+                            <div class="cronologia__text">
+                                <time datetime="1982">1982</time>
+                                <h3>Arriba Cliff Burton</h3>
+                                <p>
+                                    Ulrich i Hetfield veuen tocar el baixista Cliff Burton en un club de
+                                    Los Angeles i el conviden a unir-se al grup. Burton accepta amb una
+                                    condició: que la banda es traslladi a la zona de San Francisco.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Fet 4: canvi de guitarrista i trasllat -->
+                        <li class="cronologia__fet">
+                            <img class="cronologia__imatge"
+                                 src="assets/imatges/historia/1983-kirk-hammett.jpg"
+                                 alt="Kirk Hammett amb la guitarra">
+                            <div class="cronologia__text">
+                                <time datetime="1983">1983</time>
+                                <h3>San Francisco i Kirk Hammett</h3>
+                                <p>
+                                    Metallica es trasllada a la badia de San Francisco. Mustaine deixa
+                                    el grup i el seu lloc l'ocupa Kirk Hammett, que venia de la banda
+                                    Exodus. Aquell mateix any surt el primer àlbum, Kill 'Em All.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Fet 5: la mort de Cliff Burton -->
+                        <li class="cronologia__fet">
+                            <img class="cronologia__imatge"
+                                 src="assets/imatges/historia/1986-gira-europea.jpg"
+                                 alt="Metallica durant la gira europea de Master of Puppets">
+                            <div class="cronologia__text">
+                                <time datetime="1986-09-27">27 de setembre de 1986</time>
+                                <h3>La pèrdua de Cliff Burton</h3>
+                                <p>
+                                    Durant la gira europea de Master of Puppets, Cliff Burton mor en un
+                                    accident de l'autobús de la banda a Suècia. El grup decideix
+                                    continuar i incorpora Jason Newsted al baix.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Fet 6: el Black Album -->
+                        <li class="cronologia__fet">
+                            <img class="cronologia__imatge"
+                                 src="assets/imatges/historia/1991-black-album.jpg"
+                                 alt="Metallica presentant el Black Album en directe">
+                            <div class="cronologia__text">
+                                <time datetime="1991">1991</time>
+                                <h3>El Black Album</h3>
+                                <p>
+                                    Surt l'àlbum Metallica, conegut com el Black Album. Amb cançons
+                                    com «Enter Sandman» i «Nothing Else Matters», el grup passa de
+                                    ser un referent del metal a omplir estadis arreu del món.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Fet 7: l'alineació actual -->
+                        <li class="cronologia__fet">
+                            <img class="cronologia__imatge"
+                                 src="assets/imatges/historia/2003-robert-trujillo.jpg"
+                                 alt="Robert Trujillo tocant el baix">
+                            <div class="cronologia__text">
+                                <time datetime="2003">2003</time>
+                                <h3>L'alineació actual</h3>
+                                <p>
+                                    Després de la sortida de Newsted, Robert Trujillo s'incorpora al baix.
+                                    Des d'aleshores la formació és la que coneixem avui: James Hetfield,
+                                    Lars Ulrich, Kirk Hammett i Robert Trujillo.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- Fet 8: 72 Seasons (és l'últim: el seu punt pulsa amb una animació) -->
+                        <li class="cronologia__fet">
+                            <img class="cronologia__imatge"
+                                 src="assets/imatges/logos/logo-metallica-detallat.jpg"
+                                 alt="Caràtula de 72 Seasons">
+                            <div class="cronologia__text">
+                                <time datetime="2023">2023</time>
+                                <h3>72 Seasons i la gira M72</h3>
+                                <p>
+                                    Surt 72 Seasons, l'onzè àlbum d'estudi, i comença la gira M72 World
+                                    Tour, amb dos concerts per ciutat i un repertori diferent cada nit.
+                                </p>
+                            </div>
+                        </li>
+
+                    </ol>
+                </div>
+            </section>
+
+            <!-- ===== DISCOS: la història darrere de cada àlbum =====
+                 Cada disc és un <figure> amb la caràtula i un <figcaption>.
+                 El text es revela amb :hover o :focus-within (sense JavaScript).
+                 tabindex="0" permet arribar-hi amb el teclat (Tab). -->
+            <section class="discs">
+                <div class="contenidor">
+                    <h2>La història darrere dels discos</h2>
+                    <p class="discs__intro">
+                        Passa el ratolí per sobre de cada caràtula per descobrir la història
+                        d'aquell àlbum. Des del mòbil, toca la caràtula.
+                    </p>
+
+                    <div class="discs__graella">
+
+                        <!-- Disc 1: Kill 'Em All -->
+                        <figure class="disc" tabindex="0">
+                            <img src="assets/imatges/albums/kill-em-all.jpg"
+                                 alt="Caràtula de Kill 'Em All">
+                            <!-- Text que es revela en passar el ratolí -->
+                            <figcaption class="disc__historia">
+                                <h3>Kill 'Em All</h3>
+                                <span class="disc__any">1983</span>
+                                <p>
+                                    El primer àlbum es va gravar a Rochester, a l'estat de Nova York,
+                                    amb el segell Megaforce. El títol original havia de ser «Metal Up
+                                    Your Ass», però el segell el va rebutjar i es va canviar per Kill
+                                    'Em All.
+                                </p>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Disc 2: Ride the Lightning -->
+                        <figure class="disc" tabindex="0">
+                            <img src="assets/imatges/albums/ride-the-lightning.jpg"
+                                 alt="Caràtula de Ride the Lightning">
+                            <figcaption class="disc__historia">
+                                <h3>Ride the Lightning</h3>
+                                <span class="disc__any">1984</span>
+                                <p>
+                                    Es va gravar a Copenhaguen amb el productor Flemming Rasmussen. El
+                                    grup va fer un salt en complexitat: cançons més llargues, melodies
+                                    elaborades i una balada com «Fade to Black», amb la influència
+                                    musical de Cliff Burton.
+                                </p>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Disc 3: Master of Puppets -->
+                        <figure class="disc" tabindex="0">
+                            <img src="assets/imatges/albums/master-of-puppets.jpg"
+                                 alt="Caràtula de Master of Puppets">
+                            <figcaption class="disc__historia">
+                                <h3>Master of Puppets</h3>
+                                <span class="disc__any">1986</span>
+                                <p>
+                                    El tercer disc, el primer amb un gran segell (Elektra), es considera
+                                    un dels grans clàssics del metal. Va ser l'últim àlbum amb Cliff
+                                    Burton, que va morir durant la gira de presentació.
+                                </p>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Disc 4: ...And Justice for All -->
+                        <figure class="disc" tabindex="0">
+                            <img src="assets/imatges/albums/and-justice-for-all.jpg"
+                                 alt="Caràtula de ...And Justice for All">
+                            <figcaption class="disc__historia">
+                                <h3>...And Justice for All</h3>
+                                <span class="disc__any">1988</span>
+                                <p>
+                                    El primer àlbum amb Jason Newsted, que va quedar marcat per una
+                                    mescla en què el baix gairebé no se sent. Inclou «One», la primera
+                                    cançó del grup amb videoclip.
+                                </p>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Disc 5: Metallica (Black Album) -->
+                        <figure class="disc" tabindex="0">
+                            <img src="assets/imatges/albums/metallica-black-album.jpg"
+                                 alt="Caràtula de Metallica, conegut com el Black Album">
+                            <figcaption class="disc__historia">
+                                <h3>Metallica (Black Album)</h3>
+                                <span class="disc__any">1991</span>
+                                <p>
+                                    Produït per Bob Rock, amb un so més directe i cançons més
+                                    compactes com «Enter Sandman» i «Nothing Else Matters». Va portar
+                                    el grup al gran públic i és un dels discos més venuts de la història.
+                                </p>
+                            </figcaption>
+                        </figure>
+
+                        <!-- Disc 6: 72 Seasons -->
+                        <figure class="disc" tabindex="0">
+                            <img src="assets/imatges/logos/logo-metallica-detallat.jpg"
+                                 alt="Caràtula de 72 Seasons: un bressol cremat sobre fons groc">
+                            <figcaption class="disc__historia">
+                                <h3>72 Seasons</h3>
+                                <span class="disc__any">2023</span>
+                                <p>
+                                    L'onzè àlbum d'estudi. El títol fa referència als primers 18 anys
+                                    de vida (72 estacions), els que marquen la manera com som de
+                                    grans. La caràtula, un bressol cremat, ho reflecteix.
+                                </p>
+                            </figcaption>
+                        </figure>
+
+                    </div>
+                </div>
+            </section>
+
         </main>
+
+        <!-- ===== PEU DE PÀGINA: enllaços a les xarxes socials =====
+             Cada <a> obre la xarxa en una pestanya nova (target="_blank").
+             rel="noreferrer" evita passar informació a la pàgina de destinació. -->
         <footer>
             <div class="links">
                 <a href="https://www.youtube.com/user/MetallicaTV" target="_blank" rel="noreferrer">
@@ -74,6 +436,7 @@
                     <img src="assets/imatges/xarxes-socials/x-logo.svg" alt="Twitter">
                 </a>
             </div>
+            <!-- Text de copyright -->
             <div class="copy">
                 &copy; 2026 Metallica. Tots els drets reservats.
             </div>

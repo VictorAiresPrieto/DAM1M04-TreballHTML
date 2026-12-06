@@ -722,3 +722,496 @@ footer {
         border-left-style: solid;
     }
 }
+/* ==========================================================
+   PÀGINA D'HISTÒRIA
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   CAPÇALERA DE PÀGINA (.pagina-cap)
+   Franja amb el títol i la introducció a l'inici de la pàgina.
+   Es pot reutilitzar a Música, Concerts i Contacte.
+   ---------------------------------------------------------- */
+.pagina-cap {
+    padding: 56px 0 40px;
+    background-color: var(--gris-fosc);
+    border-bottom: 4px solid var(--groc);
+}
+
+.pagina-cap h1 {
+    margin-bottom: 12px;
+    color: var(--groc);
+    font-size: clamp(2.8rem, 9vw, 5.5rem);
+    line-height: 1;
+}
+
+.pagina-cap p {
+    max-width: 50ch;
+    font-size: 1.3rem;
+    line-height: 1.4;
+}
+
+/* ----------------------------------------------------------
+   CARRUSEL D'IMATGES SENSE JAVASCRIPT (.etapes i .carrusel)
+   Funciona amb radios: el radio marcat (:checked) decideix
+   quina diapositiva es mostra. Els labels són els botons.
+   ---------------------------------------------------------- */
+.etapes {
+    padding: 56px 0;
+    background-color: var(--gris-fosc);
+}
+
+.etapes h2 {
+    margin-bottom: 28px;
+    color: var(--groc);
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+}
+
+/* Caixa general del carrusel */
+.carrusel {
+    position: relative;
+    max-width: 960px;
+}
+
+/* Els radios estan amagats visualment però continuen sent accessibles amb teclat */
+.carrusel > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* Finestra: només deixa veure una diapositiva; la resta queda tallada */
+.carrusel__finestra {
+    overflow: hidden;
+    border: 3px solid var(--groc);
+    border-radius: 10px;
+    background-color: var(--negre);
+}
+
+/* Pista: fila de 4 diapositives. Es desplaça en lateral amb transform */
+.carrusel__pista {
+    display: flex;
+    transition: transform 0.7s ease;          /* TRANSICIÓ SUAU entre diapositives */
+}
+
+/* Cada diapositiva ocupa el 100% de la finestra */
+.carrusel__diapositiva {
+    position: relative;
+    flex: 0 0 100%;
+    aspect-ratio: 4 / 3;                      /* Més alta en mòbil */
+    overflow: hidden;                         /* L'animació de zoom no surt de la diapositiva */
+    opacity: 0.35;                            /* Les diapositives inactives es veuen atenuades */
+    transition: opacity 0.7s ease;
+}
+
+@media (min-width: 768px) {
+    .carrusel__diapositiva {
+        aspect-ratio: 16 / 9;                 /* Més panoràmica en escriptori */
+    }
+}
+
+/* Imatge de la diapositiva, amb zoom lent continu */
+.carrusel__diapositiva img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoom-lent 14s ease-in-out infinite alternate;
+}
+
+/* Text sobre la imatge, amb degradat fosc perquè es llegeixi */
+.carrusel__diapositiva figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 56px 64px 24px;                  /* Els 64px laterals deixen lloc a les fletxes */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0));
+}
+
+.carrusel__diapositiva figcaption h3 {
+    color: var(--groc);
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+
+.carrusel__diapositiva figcaption p {
+    max-width: 60ch;
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+/* Moviment de la pista segons el radio marcat */
+#slide-1:checked ~ .carrusel__finestra .carrusel__pista {
+    transform: translateX(0);
+}
+#slide-2:checked ~ .carrusel__finestra .carrusel__pista {
+    transform: translateX(-100%);
+}
+#slide-3:checked ~ .carrusel__finestra .carrusel__pista {
+    transform: translateX(-200%);
+}
+#slide-4:checked ~ .carrusel__finestra .carrusel__pista {
+    transform: translateX(-300%);
+}
+
+/* La diapositiva activa recupera tota l'opacitat */
+#slide-1:checked ~ .carrusel__finestra .carrusel__diapositiva:nth-child(1),
+#slide-2:checked ~ .carrusel__finestra .carrusel__diapositiva:nth-child(2),
+#slide-3:checked ~ .carrusel__finestra .carrusel__diapositiva:nth-child(3),
+#slide-4:checked ~ .carrusel__finestra .carrusel__diapositiva:nth-child(4) {
+    opacity: 1;
+}
+
+/* Fletxes anterior / següent (labels dins de cada diapositiva) */
+.carrusel__fletxa {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);              /* Centrades verticalment */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: var(--groc);
+    color: var(--negre);
+    font-size: 1.4rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carrusel__fletxa--anterior { left: 12px; }
+.carrusel__fletxa--seguent  { right: 12px; }
+
+.carrusel__fletxa:hover {
+    background-color: var(--groc-taronja);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Punts de navegació sota el carrusel */
+.carrusel__punts {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.carrusel__punts label {
+    width: 18px;
+    height: 18px;
+    border: 3px solid var(--groc);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.carrusel__punts label:hover {
+    background-color: var(--groc-clar);
+}
+
+/* El punt de la diapositiva activa es veu ple i una mica més gran */
+#slide-1:checked ~ .carrusel__punts label[for="slide-1"],
+#slide-2:checked ~ .carrusel__punts label[for="slide-2"],
+#slide-3:checked ~ .carrusel__punts label[for="slide-3"],
+#slide-4:checked ~ .carrusel__punts label[for="slide-4"] {
+    background-color: var(--groc);
+    transform: scale(1.3);
+}
+
+/* Focus del teclat (accessibilitat): contorn blanc al punt corresponent */
+#slide-1:focus-visible ~ .carrusel__punts label[for="slide-1"],
+#slide-2:focus-visible ~ .carrusel__punts label[for="slide-2"],
+#slide-3:focus-visible ~ .carrusel__punts label[for="slide-3"],
+#slide-4:focus-visible ~ .carrusel__punts label[for="slide-4"] {
+    outline: 3px solid var(--blanc);
+    outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------
+   CRONOLOGIA AMB IMATGES (.inicis i .cronologia)
+   Llista ordenada amb una línia groga vertical a l'esquerra,
+   un punt a cada fet i una imatge al costat del text.
+   ---------------------------------------------------------- */
+.inicis {
+    padding: 56px 0;
+}
+
+.inicis h2 {
+    margin-bottom: 32px;
+    color: var(--groc);
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+}
+
+/* La llista: treu els números per defecte i dibuixa la línia vertical */
+.cronologia {
+    list-style: none;
+    max-width: 960px;
+    padding-left: 28px;                       /* Espai per a la línia i els punts */
+    border-left: 4px solid var(--groc);       /* LÍNIA VERTICAL de la cronologia */
+}
+
+/* Cada fet: en mòbil, imatge a dalt i text a sota */
+.cronologia__fet {
+    position: relative;                       /* Perquè el punt es posicioni respecte d'aquest element */
+    display: grid;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.cronologia__fet:last-child {
+    margin-bottom: 0;
+}
+
+/* Escriptori: imatge a l'esquerra (280px) i text a la dreta */
+@media (min-width: 768px) {
+    .cronologia__fet {
+        grid-template-columns: 280px 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+}
+
+/* Imatge de cada fet */
+.cronologia__imatge {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: var(--gris-fosc);       /* Color de reserva si falta la imatge */
+    border: 3px solid var(--groc);
+    border-radius: 10px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* En passar el ratolí, la imatge es gira una mica i creix */
+.cronologia__fet:hover .cronologia__imatge {
+    transform: rotate(-2deg) scale(1.04);
+    filter: brightness(1.15);
+}
+
+/* Punt groc sobre la línia (element decoratiu creat amb ::before) */
+.cronologia__fet::before {
+    content: "";
+    position: absolute;
+    left: -40px;                              /* Surt cap a l'esquerra, damunt la línia */
+    top: 6px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--groc);
+    border: 4px solid var(--negre);
+    border-radius: 50%;
+}
+
+/* La data (<time>) de cada fet */
+.cronologia__text time {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--groc-taronja);
+    font-size: 1.2rem;
+}
+
+.cronologia__text h3 {
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+}
+
+.cronologia__text p {
+    max-width: 62ch;
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
+
+/* ----------------------------------------------------------
+   DISCOS AMB TEXT REVELAT (.discs i .disc)
+   Cada disc és un <figure>. El text (.disc__historia) està
+   amagat a sota i puja en passar el ratolí o en enfocar.
+   ---------------------------------------------------------- */
+.discs {
+    padding: 56px 0;
+    background-color: var(--gris-fosc);
+}
+
+.discs h2 {
+    margin-bottom: 12px;
+    color: var(--groc);
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+}
+
+.discs__intro {
+    max-width: 55ch;
+    margin-bottom: 32px;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+/* Graella de discos: 1 columna en mòbil */
+.discs__graella {
+    display: grid;
+    gap: 24px;
+}
+
+/* Tauleta: 2 columnes */
+@media (min-width: 600px) {
+    .discs__graella {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Escriptori: 3 columnes */
+@media (min-width: 992px) {
+    .discs__graella {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Contenidor de cada disc */
+.disc {
+    position: relative;                       /* Perquè el text es col·loqui a dins del disc */
+    aspect-ratio: 1 / 1;                      /* Sempre quadrat, com una caràtula */
+    overflow: hidden;                         /* El text amagat no es veu fora del quadrat */
+    background-color: var(--negre);
+    border: 3px solid var(--groc);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Caràtula: omple tot el quadrat sense deformar-se */
+.disc img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.4s ease;
+}
+
+/* Text de la història: ocupa tot el disc, però està desplaçat cap avall (amagat) */
+.disc__historia {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.88);
+    opacity: 0;                               /* Invisible per defecte */
+    transform: translateY(100%);              /* Fora del quadrat (a baix) */
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* REVELAR EL TEXT: ratolí (hover), teclat o toc (focus) */
+.disc:hover .disc__historia,
+.disc:focus-within .disc__historia,
+.disc:focus .disc__historia {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* La caràtula s'enfosqueix lleugerament mentre es mostra el text */
+.disc:hover img,
+.disc:focus img {
+    filter: brightness(0.4);
+}
+
+/* Contorn blanc visible quan s'arriba al disc amb el teclat */
+.disc:focus-visible {
+    outline: 3px solid var(--blanc);
+    outline-offset: 3px;
+}
+
+.disc__historia h3 {
+    color: var(--groc);
+    font-size: 1.6rem;
+}
+
+.disc__any {
+    margin-bottom: 10px;
+    color: var(--groc-taronja);
+    font-size: 1.1rem;
+}
+
+.disc__historia p {
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+/* DISPOSITIUS TÀCTILS: sense ratolí no hi ha "hover",
+   així que el text es mostra sempre sota la caràtula. */
+@media (hover: none) {
+    .disc {
+        aspect-ratio: auto;                   /* Ja no és quadrat: creix segons el text */
+        overflow: visible;
+    }
+
+    .disc img {
+        aspect-ratio: 1 / 1;
+        border-radius: 7px 7px 0 0;
+    }
+
+    .disc__historia {
+        position: static;                     /* Passa a estar sota la imatge, no a sobre */
+        opacity: 1;
+        transform: none;
+        background-color: var(--negre);
+    }
+}
+
+/* ----------------------------------------------------------
+   ANIMACIONS AMB @keyframes
+   ---------------------------------------------------------- */
+
+/* Zoom lent d'anada i tornada: imatges del carrusel */
+@keyframes zoom-lent {
+    from { transform: scale(1); }
+    to   { transform: scale(1.12); }
+}
+
+/* Pols: un anell groc que creix i s'esvaeix al voltant del punt */
+@keyframes pols {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 238, 0, 0.7); }
+    100% { box-shadow: 0 0 0 16px rgba(255, 238, 0, 0); }
+}
+
+/* Aparició: el fet surt de baix amb un fos d'opacitat */
+@keyframes entrada {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* L'últim punt de la cronologia (el present) pulsa sense parar */
+.cronologia__fet:last-child::before {
+    animation: pols 1.8s ease-out infinite;
+}
+
+/* Cada fet de la cronologia apareix mentre es fa scroll.
+   Només s'aplica en navegadors que suporten animacions lligades al scroll;
+   als altres, els fets simplement es veuen sempre. */
+@supports (animation-timeline: view()) {
+    .cronologia__fet {
+        animation: entrada linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+    }
+}
+
+/* ----------------------------------------------------------
+   MENYS MOVIMENT (accessibilitat)
+   Si l'usuari ho ha demanat al sistema, es desactiven les
+   transicions i animacions d'aquesta pàgina.
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .carrusel__pista,
+    .carrusel__diapositiva,
+    .carrusel__fletxa,
+    .carrusel__punts label,
+    .cronologia__imatge,
+    .disc img,
+    .disc__historia {
+        transition: none;
+    }
+
+    .carrusel__diapositiva img,
+    .cronologia__fet,
+    .cronologia__fet:last-child::before {
+        animation: none;
+    }
+}
