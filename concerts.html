@@ -52,9 +52,251 @@
                 </nav>
             </div>
         </header>
+        <main class="concerts">
 
-        <!-- Contingut principal de la pàgina (pendent de fer) -->
-        <main>
+            <header class="concerts__titol">
+                <h1>Gira de Metallica</h1>
+                <p>Consulta les dates, els recintes i les entrades disponibles.</p>
+            </header>
+
+            <!-- Controls del filtre (radios amagats + labels com a botons) -->
+            <input type="radio" name="filtre" id="f-tots" checked>
+            <input type="radio" name="filtre" id="f-proxims">
+            <input type="radio" name="filtre" id="f-disponibles">
+            <input type="radio" name="filtre" id="f-esgotats">
+
+            <nav class="filtres" aria-label="Filtres de concerts">
+                <label for="f-tots">Tots</label>
+                <label for="f-proxims">Pròxims</label>
+                <label for="f-disponibles">Disponibles</label>
+                <label for="f-esgotats">Esgotats</label>
+            </nav>
+
+            <section class="llista">
+
+                <article class="card proxim">
+                    <time class="data" datetime="2027-03-20">
+                        <span class="dia">20</span>
+                        <span class="mes">Març 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Barcelona</h2>
+                        <p class="recinte">Palau Sant Jordi</p>
+                        <p class="estat">Entrades disponibles</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari" href="#">Comprar entrades</a>
+                        <a class="btn" href="#">Més informació</a>
+                    </div>
+                </article>
+
+                <article class="card proxim esgotat">
+                    <time class="data" datetime="2027-04-02">
+                        <span class="dia">02</span>
+                        <span class="mes">Abril 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Madrid</h2>
+                        <p class="recinte">Estadi Metropolitano</p>
+                        <p class="estat">Esgotat</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari btn-desactivat" href="#" aria-disabled="true">Esgotat</a>
+                        <a class="btn" href="#">Llista d'espera</a>
+                    </div>
+                </article>
+
+                <article class="card proxim">
+                    <time class="data" datetime="2027-04-15">
+                        <span class="dia">15</span>
+                        <span class="mes">Abril 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Lisboa</h2>
+                        <p class="recinte">MEO Arena</p>
+                        <p class="estat">Últimes entrades</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari" href="#">Comprar entrades</a>
+                        <a class="btn" href="#">Més informació</a>
+                    </div>
+                </article>
+
+                <article class="card proxim esgotat">
+                    <time class="data" datetime="2027-05-08">
+                        <span class="dia">08</span>
+                        <span class="mes">Maig 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>París</h2>
+                        <p class="recinte">Accor Arena</p>
+                        <p class="estat">Esgotat</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari btn-desactivat" href="#" aria-disabled="true">Esgotat</a>
+                        <a class="btn" href="#">Llista d'espera</a>
+                    </div>
+                </article>
+
+                <article class="card proxim">
+                    <time class="data" datetime="2027-05-22">
+                        <span class="dia">22</span>
+                        <span class="mes">Maig 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Berlín</h2>
+                        <p class="recinte">Olympiastadion</p>
+                        <p class="estat">Entrades disponibles</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari" href="#">Comprar entrades</a>
+                        <a class="btn" href="#">Més informació</a>
+                    </div>
+                </article>
+
+                <article class="card proxim esgotat">
+                    <time class="data" datetime="2027-06-05">
+                        <span class="dia">05</span>
+                        <span class="mes">Juny 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Milà</h2>
+                        <p class="recinte">Unipol Forum</p>
+                        <p class="estat">Esgotat</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari btn-desactivat" href="#" aria-disabled="true">Esgotat</a>
+                        <a class="btn" href="#">Llista d'espera</a>
+                    </div>
+                </article>
+
+                <article class="card proxim">
+                    <time class="data" datetime="2027-06-19">
+                        <span class="dia">19</span>
+                        <span class="mes">Juny 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Londres</h2>
+                        <p class="recinte">The O2 Arena</p>
+                        <p class="estat">Entrades disponibles</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari" href="#">Comprar entrades</a>
+                        <a class="btn" href="#">Més informació</a>
+                    </div>
+                </article>
+
+                <article class="card proxim">
+                    <time class="data" datetime="2027-07-03">
+                        <span class="dia">03</span>
+                        <span class="mes">Juliol 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Amsterdam</h2>
+                        <p class="recinte">Johan Cruijff ArenA</p>
+                        <p class="estat">Entrades disponibles</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari" href="#">Comprar entrades</a>
+                        <a class="btn" href="#">Més informació</a>
+                    </div>
+                </article>
+
+                <article class="card proxim esgotat">
+                    <time class="data" datetime="2027-07-17">
+                        <span class="dia">17</span>
+                        <span class="mes">Juliol 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Viena</h2>
+                        <p class="recinte">Ernst-Happel-Stadion</p>
+                        <p class="estat">Esgotat</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari btn-desactivat" href="#" aria-disabled="true">Esgotat</a>
+                        <a class="btn" href="#">Llista d'espera</a>
+                    </div>
+                </article>
+
+                <article class="card proxim">
+                    <time class="data" datetime="2027-07-31">
+                        <span class="dia">31</span>
+                        <span class="mes">Juliol 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Estocolm</h2>
+                        <p class="recinte">Strawberry Arena</p>
+                        <p class="estat">Entrades disponibles</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari" href="#">Comprar entrades</a>
+                        <a class="btn" href="#">Més informació</a>
+                    </div>
+                </article>
+
+                <article class="card proxim">
+                    <time class="data" datetime="2027-08-14">
+                        <span class="dia">14</span>
+                        <span class="mes">Agost 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Varsòvia</h2>
+                        <p class="recinte">PGE Narodowy</p>
+                        <p class="estat">Últimes entrades</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari" href="#">Comprar entrades</a>
+                        <a class="btn" href="#">Més informació</a>
+                    </div>
+                </article>
+
+                <article class="card proxim esgotat">
+                    <time class="data" datetime="2027-08-28">
+                        <span class="dia">28</span>
+                        <span class="mes">Agost 2027</span>
+                    </time>
+                    <div class="info">
+                        <h2>Roma</h2>
+                        <p class="recinte">Stadio Olimpico</p>
+                        <p class="estat">Esgotat</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn btn-primari btn-desactivat" href="#" aria-disabled="true">Esgotat</a>
+                        <a class="btn" href="#">Llista d'espera</a>
+                    </div>
+                </article>
+
+                <article class="card passat">
+                    <time class="data" datetime="2026-10-24">
+                        <span class="dia">24</span>
+                        <span class="mes">Octubre 2026</span>
+                    </time>
+                    <div class="info">
+                        <h2>València</h2>
+                        <p class="recinte">Roig Arena</p>
+                        <p class="estat">Concert finalitzat</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn" href="#">Veure resum</a>
+                    </div>
+                </article>
+
+                <article class="card passat">
+                    <time class="data" datetime="2026-10-10">
+                        <span class="dia">10</span>
+                        <span class="mes">Octubre 2026</span>
+                    </time>
+                    <div class="info">
+                        <h2>Bilbao</h2>
+                        <p class="recinte">Bizkaia Arena BEC</p>
+                        <p class="estat">Concert finalitzat</p>
+                    </div>
+                    <div class="botons">
+                        <a class="btn" href="#">Veure resum</a>
+                    </div>
+                </article>
+
+            </section>
         </main>
 
         <!-- Peu de pàgina (pendent de fer) -->

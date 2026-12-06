@@ -788,6 +788,298 @@ button {
         }
     }
 }
+/* =========================================================
+   PÀGINA DE CONCERTS
+   ========================================================= */
+.concerts {
+    --vermell: #d9363e;
+    --verd: #4fbf7a;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem 3rem;
+    color: var(--groc);
+
+    /* ---------- Títol ---------- */
+    .concerts__titol {
+        text-align: center;
+        padding: 3rem 1rem 1.5rem;
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            text-shadow: 4px 4px 6px var(--groc-taronja);
+        }
+
+        p {
+            margin: 0.5rem 0 0;
+            color: var(--groc-clar);
+        }
+    }
+
+    /* ---------- Radios amagats (accessibles amb teclat) ---------- */
+    > input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* ---------- Botons del filtre ---------- */
+    .filtres {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 1rem 0 2rem;
+
+        label {
+            padding: 0.6rem 1.6rem;
+            border: 2px solid var(--groc-taronja);
+            border-radius: 999px;
+            color: var(--groc);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+
+        label:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(224, 137, 43, 0.4);
+        }
+
+        label:active {
+            transform: scale(0.95);
+        }
+    }
+
+    /* Botó actiu segons el radio marcat */
+    &:has(#f-tots:checked) label[for="f-tots"],
+    &:has(#f-proxims:checked) label[for="f-proxims"],
+    &:has(#f-disponibles:checked) label[for="f-disponibles"],
+    &:has(#f-esgotats:checked) label[for="f-esgotats"] {
+        background: var(--groc-taronja);
+        color: var(--negre);
+        font-weight: bold;
+    }
+
+    /* Focus de teclat visible al label */
+    &:has(#f-tots:focus-visible) label[for="f-tots"],
+    &:has(#f-proxims:focus-visible) label[for="f-proxims"],
+    &:has(#f-disponibles:focus-visible) label[for="f-disponibles"],
+    &:has(#f-esgotats:focus-visible) label[for="f-esgotats"] {
+        outline: 3px solid var(--groc-clar);
+        outline-offset: 3px;
+    }
+
+    /* ---------- Lògica del filtre ---------- */
+    &:has(#f-proxims:checked) .card:not(.proxim),
+    &:has(#f-disponibles:checked) .card:not(.proxim),
+    &:has(#f-disponibles:checked) .card.esgotat,
+    &:has(#f-esgotats:checked) .card:not(.esgotat) {
+        display: none;
+    }
+
+    /* ---------- Llista de targetes (flexbox) ---------- */
+    .llista {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        flex: 1 1 300px;
+        max-width: 380px;
+        padding: 1.5rem;
+        overflow: hidden;
+        background: var(--gris-clar);
+        border: 2px solid transparent;
+        border-top: 5px solid var(--groc-taronja);
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        animation: apareix 0.5s ease both;
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ---------- Contingut de la targeta ---------- */
+    .data {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+    }
+
+    .dia {
+        font-size: 3.5rem;
+        font-weight: bold;
+        line-height: 1;
+        text-shadow: 3px 3px 5px var(--groc-taronja);
+    }
+
+    .mes {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--groc-clar);
+    }
+
+    .info h2 {
+        margin: 0;
+        font-size: 1.8rem;
+    }
+
+    .recinte {
+        margin: 0.2rem 0 0.8rem;
+        color: var(--groc-clar);
+    }
+
+    .estat {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .estat::before {
+        content: "";
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: var(--verd);
+    }
+
+    /* ---------- Botons de la targeta ---------- */
+    .botons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: auto;
+    }
+
+    .btn {
+        flex: 1 1 120px;
+        padding: 0.7rem 1rem;
+        border: 2px solid var(--groc-taronja);
+        border-radius: 8px;
+        color: var(--groc);
+        text-align: center;
+        text-decoration: none;
+        transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+        background: var(--groc-taronja);
+        color: var(--negre);
+        transform: translateY(-2px);
+    }
+
+    .btn:active {
+        transform: scale(0.96);
+    }
+
+    .btn:focus-visible {
+        outline: 3px solid var(--groc-clar);
+        outline-offset: 2px;
+    }
+
+    .btn-primari {
+        background: var(--groc-taronja);
+        color: var(--negre);
+        font-weight: bold;
+    }
+
+    .btn-primari:hover {
+        background: var(--groc-clar);
+        border-color: var(--groc-clar);
+    }
+
+    /* ---------- Concerts esgotats ---------- */
+    .card.esgotat {
+        border-color: var(--vermell);
+        border-top-color: var(--vermell);
+        background: linear-gradient(to bottom, #3a1f21, var(--gris-clar));
+    }
+
+    .card.esgotat .dia,
+    .card.esgotat .info h2 {
+        color: #ffb3b6;
+        text-shadow: 3px 3px 5px var(--vermell);
+    }
+
+    .card.esgotat .estat {
+        color: #ff8a90;
+    }
+
+    .card.esgotat .estat::before {
+        background: var(--vermell);
+    }
+
+    /* Cinta diagonal "ESGOTAT" */
+    .card.esgotat::after {
+        content: "ESGOTAT";
+        position: absolute;
+        top: 22px;
+        right: -48px;
+        width: 190px;
+        padding: 0.3rem 0;
+        background: var(--vermell);
+        color: white;
+        font-size: 0.85rem;
+        font-weight: bold;
+        letter-spacing: 0.15em;
+        text-align: center;
+        transform: rotate(40deg);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-desactivat,
+    .btn-desactivat:hover {
+        background: var(--vermell);
+        border-color: var(--vermell);
+        color: white;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    /* ---------- Concerts passats ---------- */
+    .card.passat {
+        opacity: 0.55;
+        border-top-color: #777;
+    }
+
+    .card.passat .estat::before {
+        background: #777;
+    }
+}
+
+/* Animació d'entrada de les targetes (a nivell arrel, no pot anar niuada) */
+@keyframes apareix {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Accessibilitat: menys moviment */
+@media (prefers-reduced-motion: reduce) {
+    .concerts * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
 /* ==========================================================
    PEU DE PÀGINA
    ========================================================== */
