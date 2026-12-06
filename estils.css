@@ -122,6 +122,18 @@ section {
 }
 
 /* ==========================================================
+   ANIMATIONS
+   ========================================================== */
+@keyframes vinilo {
+    from {
+        rotate: 0deg; 
+    }
+    to {
+        rotate: 360deg;
+    }
+}
+
+/* ==========================================================
    HEADER I MENÚ DE NAVEGACIÓ
    ========================================================== */
 
@@ -538,7 +550,130 @@ section {
 .targeta__enllac:focus-visible {
     color: var(--groc-clar);
 }
-/*Peu de pàgina*/
+
+/* ==========================================================
+   MÚSICA
+   ========================================================== */
+.musica {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    padding: 30px 20px;
+    color: var(--groc-clar);
+    h1 {
+        color: var(--groc);
+        font-size: 70px;
+        text-decoration: underline;
+        text-align: center;
+        width: 100%;
+    }
+    h2 {
+        color: var(--groc);
+        font-size: 35px;
+    }
+    p {
+        font-size: 15px;
+        font-style: italic;
+    }
+    div > section {
+        max-width: calc(100% - 390px);
+        min-width: 800px;
+    }
+    div {
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 25px;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        margin-top: 0px;
+        gap: 10px;
+        padding: 20px;
+
+
+        
+        .albums {
+            flex-shrink: 0;
+            flex-grow: 0;
+            padding: 20px;
+            min-width: 0;
+            width: 380px;
+            background-color: var(--gris-fosc);
+            border-radius: 50px;
+            border-top-style: solid;
+            border-right-style: solid;
+            border-color: var(--gris-clar);
+            box-shadow: var(--blanc);
+            ul {
+                padding: 25px;
+            }
+
+            li:hover {
+                text-decoration: underline;
+                color: var(--groc);
+            }
+        }
+
+        .albums:hover {
+            box-shadow: 0 0 20px 5px var(--groc-clar);
+        }
+
+        .disc {
+            display: flex;
+            position: relative;
+            overflow: clip;
+            overflow-clip-margin: 30px;
+            padding: 10px;
+            background-color: var(--gris-fosc);
+            border-radius: 20px;
+            width: 100%;
+
+            .pack {
+                position: relative;
+                flex: 0 0 25%;
+                left: calc(var(--i) * -10%);
+
+                img {
+                    display: block;
+                    width: 100%;
+                    aspect-ratio: 1;
+                    border-radius: 20px;
+                }
+
+                audio {
+                    position: absolute;
+                    top: 50%;
+                    left: calc(50% - 26px);
+                    transform: translateY(-50%);
+                    clip-path: circle(20px at 26px 50%);
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                    transform-origin: 26px 50%;
+                    transform: translateY(-50%) scale(calc(tan(atan2(4cqw, 40px))));
+                }
+            }
+            .pack:hover {
+                z-index: 1;
+
+                img {
+                    transform: scale(1.1);
+                    border-radius: 50%;
+                    box-shadow: 0 0 20px 5px var(--groc-clar);
+                    mask-image: radial-gradient(transparent 20%, var(--groc-clar) 20%);
+                    mask-clip: no-clip;
+                    animation: vinilo 4s linear 4;
+                }
+                audio {
+                    opacity: 1;
+                }
+            }
+        }
+    }   
+}
+/* ==========================================================
+   PEU DE PÀGINA
+   ========================================================== */
 footer {
     display: flex;
     flex-shrink: 0;
@@ -548,6 +683,11 @@ footer {
     min-width: 300px;
     min-height: 00vh;
     background-color: var(--negre);
+    border-top-style: solid;
+    border-top-width: 4px;
+    border-top-color: var(--groc);
+
+    /* Enllaços de xarxes socials */
     .links {
         display: flex;
         height: 40px;
@@ -560,43 +700,20 @@ footer {
         overflow-x: hidden;
         overflow-y: auto;
         min-width: 0;
-
-        &::-webkit-scrollbar {
-            width: 25px;
-            background-color: var(--gris-clar);
-            border-radius: 5px;
-        }
-
-        &::-webkit-scrollbar-button:single-button {
-            display: block;
-            height: 20px;
-            background-position: center;
-            background-size: 20px;
-        }        
-        &::-webkit-scrollbar-button:single-button:vertical:increment {
-            background-image: url("assets/botons/arrow-down.svg");
-        }
-        &::-webkit-scrollbar-button:single-button:vertical:increment:hover {
-            background-image: url("assets/botons/arrow-down-hover.svg");
-        }
-        &::-webkit-scrollbar-button:single-button:vertical:increment:active {
-            background-image: url("assets/botons/arrow-down-pressed.svg");
-        } 
-        &::-webkit-scrollbar-button:single-button:vertical:decrement {
-            background-image: url("assets/botons/arrow-up.svg");
-        }
-        &::-webkit-scrollbar-button:single-button:vertical:decrement:hover {
-            background-image: url("assets/botons/arrow-up-hover.svg");
-        }
-        &::-webkit-scrollbar-button:single-button:vertical:decrement:active {
-            background-image: url("assets/botons/arrow-up-pressed.svg");
-        }            
+      
         img {
             display: block;
             height: 40px;
+            padding: 2px;
             filter: grayscale(100%) brightness(80%) contrast(300%) invert();
         }
-    }  
+        img:hover {
+            filter: grayscale(0%) brightness(100%) contrast(100%);
+            background-color: var(--groc-clar);
+            border-radius: 5px;
+        }
+    }
+    /* Copyright */
     .copy {
         flex-shrink: 0;
         text-align: right;
