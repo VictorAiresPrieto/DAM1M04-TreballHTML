@@ -1723,11 +1723,11 @@ footer {
         padding-left: 28px;                       /* Espai per a la línia i els punts */
         border-left: 4px solid var(--groc);       /* LÍNIA VERTICAL de la cronologia */
 
-        /* Cada fet: en mòbil, imatge a dalt i text a sota */
+        /* Cada fet: imatge a dalt i text a sota (totes les pantalles) */
         .cronologia__fet {
             position: relative;                       /* Perquè el punt es posicioni respecte d'aquest element */
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;                   /* Imatge i text sempre apilats */
             gap: 16px;
             margin-bottom: 48px;
 
@@ -1735,37 +1735,23 @@ footer {
                 margin-bottom: 0;
             }
 
-            /* Escriptori: imatge a l'esquerra (280px) i text a la dreta */
-            @media (min-width: 768px) {
-                gap: 28px;
-                align-items: start;
-
-                .cronologia__imatge {
-                    flex: 0 0 280px;
-                }
-
-                .cronologia__text {
-                    flex: 1 1 auto;
-                }
-            }
-
-            /* Imatge de cada fet */
+            /* Imatge de cada fet: escala segons l'amplada de la pantalla */
             .cronologia__imatge {
                 display: block;
-                max-width: 100%;
-                width: 100%;
+                width: clamp(280px, 85vw, 900px);
                 height: auto;
+                flex-shrink: 0;
                 aspect-ratio: 4 / 3;
                 object-fit: cover;
-                background-color: var(--gris-fosc);       /* Color de reserva si falta la imatge */
+                background-color: var(--gris-fosc);   /* Color de reserva si falta la imatge */
                 border: 3px solid var(--groc);
                 border-radius: 10px;
                 transition: transform 0.4s ease, filter 0.4s ease;
             }
 
-            /* En passar el ratolí, la imatge es gira una mica (sense canviar de mida) */
+            /* En passar el ratolí, la imatge es gira i creix una mica */
             &:hover .cronologia__imatge {
-                transform: rotate(-2deg);
+                transform: rotate(-2deg) scale(1.05);
                 filter: brightness(1.15);
             }
 
