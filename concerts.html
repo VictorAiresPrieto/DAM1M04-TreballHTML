@@ -52,6 +52,17 @@
                 </nav>
             </div>
         </header>
+                        <!-- ===== CONTROLS D'EFECTES =====
+             Cada checkbox està amagat i el seu <label> fa de interruptor.
+             El CSS llegeix si estan marcats (:checked) per activar o desactivar efectes.
+             Els checkbox han d'anar abans dels labels perquè el selector "+" funcioni. -->
+        <div class="efectes">
+            <input type="checkbox" id="pausa-animacions" class="efectes__input">
+            <label for="pausa-animacions" class="efectes__interruptor">Pausar animacions</label>
+
+            <input type="checkbox" id="mode-neo" class="efectes__input">
+            <label for="mode-neo" class="efectes__interruptor">Mode neó</label>
+        </div>
         <main class="concerts">
 
             <header class="concerts__titol">
