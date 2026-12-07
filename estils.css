@@ -1282,3 +1282,279 @@ footer {
         filter: brightness(0.4);
     }
 }
+
+/* ==========================================================
+   PÀGINA DE CONTACTE
+   (reutilitza .pagina-cap, definida a la secció d'Història)
+   ========================================================== */
+
+.contacte {
+    padding: 56px 0;
+}
+
+/* Graella: 1 columna en mòbil i tauleta, 2 columnes en escriptori.
+   minmax(0, 1fr) evita que el contingut (iframe, camps) ampliï la columna. */
+.contacte__graella {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+}
+
+@media (min-width: 992px) {
+    .contacte__graella {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 56px;
+        align-items: start;
+    }
+}
+
+.contacte h2 {
+    margin-bottom: 20px;
+    color: var(--groc);
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* ----------------------------------------------------------
+   DADES DE CONTACTE (adreça, telèfon i correu)
+   ---------------------------------------------------------- */
+
+/* <address> es mostra en cursiva per defecte: ho treiem */
+.contacte address {
+    font-style: normal;
+}
+
+.dada {
+    margin-bottom: 20px;
+}
+
+/* Títol petit de cada dada (Adreça, Telèfon...) */
+.dada h3 {
+    margin-bottom: 4px;
+    color: var(--groc-taronja);
+    font-size: 1.3rem;
+}
+
+.dada p {
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+/* Enllaços tel: i mailto: */
+.dada a {
+    display: inline-block;
+    padding-block: 4px;           /* Zona de toc còmoda en mòbil */
+    color: var(--groc);
+    text-decoration: underline;
+    overflow-wrap: anywhere;      /* Evita que un correu llarg surti de la pantalla */
+    transition: color 0.2s ease;
+}
+
+.dada a:hover,
+.dada a:focus-visible {
+    color: var(--groc-clar);
+}
+
+/* ----------------------------------------------------------
+   MAPA DE GOOGLE MAPS
+   ---------------------------------------------------------- */
+.mapa {
+    margin-top: 28px;
+}
+
+.mapa iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;          /* Proporció que s'adapta a l'amplada */
+    border: 3px solid var(--groc);
+    border-radius: 10px;
+    background-color: var(--gris-fosc);
+}
+
+/* ----------------------------------------------------------
+   FORMULARI
+   ---------------------------------------------------------- */
+.formulari {
+    /* Colors de validació, només per al formulari */
+    --color-valid: #3ddc84;
+    --color-invalid: #ff5a4d;
+
+    padding: 28px 24px;
+    background-color: var(--gris-fosc);
+    border-top: 4px solid var(--groc);
+    border-radius: 10px;
+    color-scheme: dark;           /* Fa que el desplegable i la barra del textarea siguin foscos */
+}
+
+.formulari__nota {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+/* Asterisc dels camps obligatoris */
+.camp__obligatori {
+    color: var(--groc-taronja);
+}
+
+/* Cada camp (etiqueta + control + missatge d'error) */
+.camp {
+    margin-bottom: 22px;
+}
+
+/* Etiqueta: canvia de color i es desplaça una mica quan el camp té el focus */
+.camp label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--blanc);
+    font-size: 1.2rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.camp:focus-within label {
+    color: var(--groc);
+    transform: translateX(4px);
+}
+
+/* Aspecte base dels tres tipus de control */
+.camp input,
+.camp select,
+.camp textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    color: var(--blanc);
+    font-size: 1.15rem;           /* 16px o més evita el zoom automàtic a l'iPhone */
+    background-color: var(--negre);
+    border: 3px solid var(--gris-clar);
+    border-radius: 10px;
+    /* Totes les propietats que canvien amb el focus s'animen suaument */
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.camp textarea {
+    min-height: 140px;
+    resize: vertical;             /* Només es pot ampliar en vertical */
+}
+
+/* ----- FOCUS: borda groga, resplandor i petita pujada ----- */
+.camp input:focus,
+.camp select:focus,
+.camp textarea:focus {
+    outline: 3px solid transparent;   /* Es manté visible en mode d'alt contrast */
+    outline-offset: 2px;
+    border-color: var(--groc);
+    background-color: #111111;
+    box-shadow: 0 0 0 4px rgba(255, 238, 0, 0.25);
+    transform: translateY(-2px);
+}
+
+/* ----- :VALID i :INVALID -----
+   Truc sense JavaScript: :not(:placeholder-shown) només es compleix quan
+   l'usuari ja ha escrit alguna cosa. Així els camps NO surten en vermell
+   abans de començar a escriure. */
+
+/* Camp correcte: borda verda */
+.camp input:not(:placeholder-shown):valid,
+.camp textarea:not(:placeholder-shown):valid,
+.camp select:valid {
+    border-color: var(--color-valid);
+}
+
+/* Camp incorrecte: borda vermella i fons lleugerament vermellós */
+.camp input:not(:placeholder-shown):invalid,
+.camp textarea:not(:placeholder-shown):invalid {
+    border-color: var(--color-invalid);
+    background-color: rgba(255, 90, 77, 0.08);
+}
+
+/* El resplandor del focus també segueix el color de la validació */
+.camp input:not(:placeholder-shown):valid:focus,
+.camp textarea:not(:placeholder-shown):valid:focus,
+.camp select:valid:focus {
+    box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.25);
+}
+
+.camp input:not(:placeholder-shown):invalid:focus,
+.camp textarea:not(:placeholder-shown):invalid:focus {
+    box-shadow: 0 0 0 4px rgba(255, 90, 77, 0.25);
+}
+
+/* ----- MISSATGE D'ERROR: amagat, i només es mostra si el camp és invàlid -----
+   El "~" selecciona el <span> que va després del control dins del mateix .camp. */
+.camp__error {
+    display: none;
+    margin-top: 6px;
+    color: var(--color-invalid);
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.camp input:not(:placeholder-shown):invalid ~ .camp__error,
+.camp textarea:not(:placeholder-shown):invalid ~ .camp__error {
+    display: block;
+    animation: error-entra 0.3s ease;
+}
+
+/* L'error apareix baixant una mica i amb fos */
+@keyframes error-entra {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----- BOTÓ D'ENVIAR ----- */
+.formulari .boto {
+    width: 100%;                  /* Ample complet en mòbil */
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease,
+                opacity 0.3s ease;
+}
+
+.formulari .boto:hover {
+    transform: translateY(-2px);
+}
+
+/* Mentre quedi algun camp invàlid, el botó es veu atenuat (només és una pista visual;
+   el navegador igualment no deixa enviar fins que tot sigui correcte) */
+.formulari:has(:invalid) .boto {
+    opacity: 0.7;
+}
+
+@media (min-width: 600px) {
+    .formulari .boto {
+        width: auto;              /* A partir de tauleta, el botó s'ajusta al text */
+    }
+}
+
+/* ----- MENYS MOVIMENT (accessibilitat) ----- */
+@media (prefers-reduced-motion: reduce) {
+    .camp label,
+    .camp input,
+    .camp select,
+    .camp textarea,
+    .formulari .boto,
+    .dada a {
+        transition: none;
+    }
+
+    .camp input:focus,
+    .camp select:focus,
+    .camp textarea:focus,
+    .camp:focus-within label,
+    .formulari .boto:hover {
+        transform: none;
+    }
+
+    .camp__error {
+        animation: none !important;
+    }
+}
