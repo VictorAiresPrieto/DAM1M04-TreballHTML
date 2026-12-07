@@ -1494,7 +1494,7 @@ footer {
    ---------------------------------------------------------- */
 .pagina-cap {
     padding: 56px 0 40px;
-    background-color: var(--gris-fosc);
+    background-color: var(--negre);
     border-bottom: 4px solid var(--groc);
 
     h1 {
@@ -1751,18 +1751,18 @@ footer {
                 margin-bottom: 0;
             }
 
-            /* Punt groc al centre de la línia */
+            /* Punt groc al centre de la línia (desktop) */
             &::before {
                 content: "";
                 position: absolute;
                 left: 50%;
-                top: 0;               /* Alinat al primer de cada fila */
+                top: 50%;             /* Centrat verticalment amb la imatge (desktop) */
                 width: 20px;
                 height: 20px;
                 background-color: var(--groc);
                 border: 4px solid var(--negre);
                 border-radius: 50%;
-                transform: translateX(-50%);
+                transform: translate(-50%, -50%);
                 z-index: 2;
             }
 
@@ -1826,9 +1826,9 @@ footer {
             }
 
             .cronologia__fet::before {
-                left: 16px;           /* Centrat sobre la barra (barra center=30px, dot total=28px, center=16+14=30px) */
-                top: 50%;             /* Centrat verticalment amb la imatge */
-                transform: translate(-50%, -50%);
+                left: 16px;           /* Centrat sobre la barra */
+                top: 0;               /* Pins al primer de cada element (mòbil) */
+                transform: none;
             }
 
             .cronologia__imatge,
