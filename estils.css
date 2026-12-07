@@ -1,5 +1,4 @@
 /* css */
-
 /* ==========================================================
    PALETA DE COLORS
    Aquí es defineixen els colors una sola vegada. Després es
@@ -21,7 +20,6 @@
     --verd: #4fbf7a;
     --verd-clar: #97ebb7;
 }
-
 /* ==========================================================
    FONTS
    Carrega la tipografia Metal Mania des de la carpeta assets.
@@ -33,11 +31,9 @@
     src: url("assets/fonts/Metal_Mania/MetalMania-Regular.ttf");
     font-display: swap; /* Mostra un text provisional mentre carrega la font */
 }
-
 /* ==========================================================
    ESTILS GENERALS
    ========================================================== */
-
 /* "*" afecta a TOTS els elements de la pàgina */
 * {
     font-family: "metal-mania", sans-serif; /* Font per a tota la web (sans-serif si falla) */
@@ -45,7 +41,6 @@
     padding: 0; /* Esborra els espais interiors per defecte del navegador */
     margin: 0;  /* Esborra els espais exteriors per defecte del navegador */
 }
-
 body {
     margin: 0;
     min-height: 100vh;
@@ -56,25 +51,19 @@ body {
     background-color: var(--negre);
     color: var(--blanc);
 }
-
 main {
     flex: 1;
 }
-
-h1,
-h2,
-h3 {
+h1,h2,h3 {
     font-family: "metal-mania", sans-serif;
     font-style: italic;
     font-weight: bold;
 }
-
 /* Enllaços: treu el subratllat que porten per defecte */
 a {
     text-decoration: none;
     font-style: inherit; /* Hereta la cursiva (o no) de l'element pare */
 }
-
 /* Botons: forma general. Les classes .dark i .light són dues variants de color */
 button {
     display: inline-block;
@@ -82,19 +71,17 @@ button {
     font-size: 15px;
     font-weight: 500;
     padding: 10px 20px;    /* Espai interior: 10px dalt/baix, 20px esquerra/dreta */
-
     /* Variant fosca (fons negre) */
     .dark {
         background-color: var(--negre);
         font-style: var(--blanc);
         border-color: var(--gris-fosc);
-    }
-
-    /* Variant fosca quan passes el ratolí per sobre */
-    .dark:hover {
-        background-color: var(--gris-fosc);
-        font-style: var(--groc-clar);
-        border-color: var(--gris-clar);
+        /* Variant fosca quan passes el ratolí per sobre */
+        &:hover {
+            background-color: var(--gris-fosc);
+            font-style: var(--groc-clar);
+            border-color: var(--gris-clar);
+        }
     }
 
     /* Variant clara (fons groc) */
@@ -102,16 +89,14 @@ button {
         background-color: var(--groc);
         font-style: var(--negre);
         border-color: var(--groc-taronja);
+        &:hover {
+            background-color: var(--groc-taronja);
+            font-style: var(--gris-fosc);
+            border-color: var(--taronja);
+        }
     }
 
-    /* Variant clara quan passes el ratolí per sobre */
-    .light:hover {
-        background-color: var(--groc-taronja);
-        font-style: var(--gris-fosc);
-        border-color: var(--taronja);
-    }
 }
-
 /* Contenidor: caixa centrada que limita l'amplada del contingut */
 .contenidor {
     width: 100%;          /* Ocupa tot l'ample disponible... */
@@ -119,7 +104,6 @@ button {
     margin: 0 auto;       /* "auto" als costats = centrat horitzontalment */
     padding: 0 32px;      /* 32px de marge interior als costats */
 }
-
 /* ==========================================================
    ANIMATIONS
    ========================================================== */
@@ -131,7 +115,6 @@ button {
         rotate: 360deg;
     }
 }
-
 @keyframes hero-zoom {
     from {
         transform: scale(1);
@@ -140,7 +123,6 @@ button {
         transform: scale(1.15);
     }
 }
-
 @keyframes llamp-dibuixa {
     0% {
         stroke-dashoffset: 100;
@@ -159,7 +141,6 @@ button {
         fill-opacity: 1;
     }
 }
-
 @keyframes progres-creix {
     from {
         transform: scaleX(0);
@@ -168,7 +149,6 @@ button {
         transform: scaleX(1);
     }
 }
-
 @keyframes puja {
     from {
         opacity: 0;
@@ -179,7 +159,6 @@ button {
         transform: translateY(0);
     }
 }
-
 @keyframes apareix-lateral {
     from {
         opacity: 0;
@@ -190,7 +169,6 @@ button {
         transform: translateX(0) rotate(0deg);
     }
 }
-
 @keyframes apareix {
     from {
         opacity: 0;
@@ -201,7 +179,6 @@ button {
         transform: none;
     }
 }
-
 @keyframes error-entra {
     from {
         opacity: 0;
@@ -212,7 +189,6 @@ button {
         transform: translateY(0);
     }
 }
-
 @keyframes neo {
     from {
         text-shadow: 0 0 4px var(--groc), 0 0 10px var(--groc-taronja);
@@ -221,11 +197,9 @@ button {
         text-shadow: 0 0 10px var(--groc), 0 0 30px var(--taronja);
     }
 }
-
 /* ==========================================================
    HEADER I MENÚ DE NAVEGACIÓ
    ========================================================== */
-
 /* --- Capçalera (tota la franja negra de dalt) --- */
 .capcalera {
     position: sticky;   /* Es queda fixa a dalt mentre fas scroll */
@@ -233,7 +207,6 @@ button {
     z-index: 100;       /* Es dibuixa per sobre de la resta de contingut */
     background-color: var(--negre);
     border-bottom: 4px solid var(--groc); /* Línia groga sota el header */
-
     /* Fila interior del header: logotip a l'esquerra, menú a la dreta */
     .capcalera__barra {
         position: relative;      /* Necessari perquè el checkbox ocult se situï dins d'aquesta caixa */
@@ -243,7 +216,6 @@ button {
         justify-content: space-between; /* Separa al màxim: logo a l'esquerra, menú/botó a la dreta */
         padding-block: 10px;     /* Espai a dalt i a baix */
     }
-
     /* --- Marca: logotip + nom del grup --- */
     .marca {
         display: flex;           /* Imatge i text en una mateixa fila */
@@ -252,7 +224,6 @@ button {
         color: var(--groc);      /* Color del nom "Metallica" */
         font-size: 1.9rem;
         letter-spacing: 0.04em;  /* Una mica d'espai entre lletres */
-
         /* Mida del logotip */
         img {
             display: block;          /* Evita un petit espai buit sota la imatge */
@@ -261,14 +232,12 @@ button {
             object-fit: cover;       /* La imatge omple el quadrat sense deformar-se */
             border-radius: 6px;
         }
-
         /* El nom canvia de color en passar el ratolí o en navegar amb teclat */
         &:hover,
-        &:focus-visible {
+        &:focus-visible              {
             color: var(--groc-clar);
         }
     }
-
     /* --- Checkbox (la "clau" que obre i tanca el menú en mòbil) ---
        Està amagat visualment, però continua existint perquè CSS
        pugui saber si està marcat (:checked). No es fa servir
@@ -278,8 +247,35 @@ button {
         width: 1px;
         height: 1px;
         opacity: 0;
+        /* Contorn blanc quan el botó té el focus del teclat (accessibilitat).
+       El "+" selecciona el label que va just després del checkbox. */
+        &:focus-visible + .menu-boto {
+            outline: 3px solid var(--blanc);
+            outline-offset: 3px;
+            span {
+                /* Quan el menú és obert (checkbox :checked), les 3 ratlles es transformen en una X */
+                &:nth-child(1) {
+                    transform: translateY(9px) rotate(45deg);   /* Ratlla de dalt: baixa i gira */
+                }
+                &:nth-child(2) {
+                    opacity: 0;                                  /* Ratlla del mig: desapareix */
+                }
+                &:nth-child(3) {
+                    transform: translateY(-9px) rotate(-45deg); /* Ratlla de baix: puja i gira */
+                }
+            }
+        }
+        /* Quan el checkbox està marcat, el menú germà ("~") s'obre */
+        &:checked ~ .menu {
+            max-height: 1000px;        /* Alçada completa = obert */
+            opacity: 1;
+            visibility: visible;
+            /* Aquí visibility canvia a l'instant perquè es vegi mentre s'obre */
+            transition: max-height 0.35s ease,
+                        opacity 0.35s ease,
+                        visibility 0s;
+        }
     }
-
     /* --- Botó hamburguesa (és el <label> lligat al checkbox) ---
        En clicar el label, el checkbox es marca/desmarca. */
     .menu-boto {
@@ -293,7 +289,6 @@ button {
         border: 2px solid var(--groc);
         border-radius: 10px;
         cursor: pointer;         /* Cursor de "mà" en passar-hi per sobre */
-
         /* Cadascuna de les 3 ratlles del botó */
         span {
             display: block;
@@ -303,27 +298,6 @@ button {
             transition: transform 0.3s ease, opacity 0.3s ease; /* Anima el canvi a "X" */
         }
     }
-
-    /* Contorn blanc quan el botó té el focus del teclat (accessibilitat).
-       El "+" selecciona el label que va just després del checkbox. */
-    .menu-toggle:focus-visible + .menu-boto {
-        outline: 3px solid var(--blanc);
-        outline-offset: 3px;
-    }
-
-    /* Quan el menú és obert (checkbox :checked), les 3 ratlles es transformen en una X */
-    .menu-toggle:checked + .menu-boto span:nth-child(1) {
-        transform: translateY(9px) rotate(45deg);   /* Ratlla de dalt: baixa i gira */
-    }
-
-    .menu-toggle:checked + .menu-boto span:nth-child(2) {
-        opacity: 0;                                  /* Ratlla del mig: desapareix */
-    }
-
-    .menu-toggle:checked + .menu-boto span:nth-child(3) {
-        transform: translateY(-9px) rotate(-45deg); /* Ratlla de baix: puja i gira */
-    }
-
     /* --- Menú en MÒBIL (per defecte està tancat) ---
        Truc d'animació: max-height passa de 0 a un valor gran
        perquè es pugui animar l'obertura sense saber l'alçada exacta. */
@@ -339,7 +313,6 @@ button {
         transition: max-height 0.35s ease,
                     opacity 0.35s ease,
                     visibility 0s linear 0.35s;
-
         /* La llista dels enllaços. Cal min-height:0 i overflow:hidden perquè
            el truc de max-height pugui reduir-la fins a 0. */
         ul {
@@ -363,35 +336,21 @@ button {
                 color: var(--groc-clar);
                 background-color: var(--gris-fosc);
             }
-        }
-
-        /* --- Pàgina activa ---
-           La classe "activa" només la té l'enllaç de la pàgina on ets.
-           Es destaca amb fons groc i text negre. */
-        a.activa {
-            background-color: var(--groc);
-            color: var(--negre);
-        }
-
-        /* La pàgina activa també reacciona en passar el ratolí (taronja suau) */
-        a.activa:hover,
-        a.activa:focus-visible {
-            background-color: var(--groc-taronja);
-            color: var(--negre);
+            /* --- Pàgina activa ---
+            La classe "activa" només la té l'enllaç de la pàgina on ets.
+            Es destaca amb fons groc i text negre. */
+            .activa {
+                background-color: var(--groc);
+                color: var(--negre);
+                /* La pàgina activa també reacciona en passar el ratolí (taronja suau) */
+                &:hover,
+                &:focus-visible {
+                    background-color: var(--groc-taronja);
+                    color: var(--negre);
+                }
+            }
         }
     }
-
-    /* Quan el checkbox està marcat, el menú germà ("~") s'obre */
-    .menu-toggle:checked ~ .menu {
-        max-height: 1000px;        /* Alçada completa = obert */
-        opacity: 1;
-        visibility: visible;
-        /* Aquí visibility canvia a l'instant perquè es vegi mentre s'obre */
-        transition: max-height 0.35s ease,
-                    opacity 0.35s ease,
-                    visibility 0s;
-    }
-
     /* --- Menú en ESCRIPTORI ---
        A partir de 768px d'ample de pantalla, s'amaga el botó
        hamburguesa i el menú es mostra sempre en horitzontal. */
@@ -400,7 +359,6 @@ button {
         .menu-boto {
             display: none;
         }
-
         /* El menú sempre visible, estigui el checkbox marcat o no */
         .menu,
         .menu-toggle:checked ~ .menu {
@@ -410,23 +368,22 @@ button {
             visibility: visible;
             transition: none;          /* Sense animació d'obertura */
         }
-
         /* Els enllaços es posen un al costat de l'altre */
-        .menu ul {
+        .menu {
+            ul {
             display: flex;
             gap: 6px;
             overflow: visible;
-        }
-
-        /* Enllaços en format "botó" horitzontal */
-        .menu a {
-            padding: 8px 16px;
-            font-size: 1.2rem;
-            border-top: 0;            /* Fora la línia separadora */
-            border-radius: 8px;
+            }
+            /* Enllaços en format "botó" horitzontal */
+            a {
+                padding: 8px 16px;
+                font-size: 1.2rem;
+                border-top: 0;            /* Fora la línia separadora */
+                border-radius: 8px;
+            }
         }
     }
-
     /* Si l'usuari ha demanat menys moviment al sistema, es desactiven les animacions */
     @media (prefers-reduced-motion: reduce) {
         .menu,
@@ -437,7 +394,6 @@ button {
         }
     }
 }
-
 /* ==========================================================
    BOTONS EN FORMA D'ENLLAÇ (.boto)
    S'apliquen a <a class="boto ..."> . Hi ha dues variants:
@@ -450,37 +406,34 @@ button {
     border: 3px solid transparent;
     border-radius: 10px;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    /* Contorn blanc visible quan s'arriba al botó amb el teclat */
+    &:focus-visible {
+        outline: 3px solid var(--blanc);
+        outline-offset: 3px;
+    }
 }
-
-/* Contorn blanc visible quan s'arriba al botó amb el teclat */
-.boto:focus-visible {
-    outline: 3px solid var(--blanc);
-    outline-offset: 3px;
-}
-
 /* Variant principal: fons groc i text negre */
 .boto--principal {
     background-color: var(--groc);
     color: var(--negre);
     border-color: var(--groc-taronja);
+    &:hover {
+        background-color: var(--groc-taronja);
+        border-color: var(--taronja);
+    }
 }
-
-.boto--principal:hover {
-    background-color: var(--groc-taronja);
-    border-color: var(--taronja);
-}
-
 /* Variant secundària: fons transparent, vora i text grocs */
 .boto--secundari {
     background-color: transparent;
     color: var(--groc);
     border-color: var(--groc);
+    &:hover {
+        background-color: var(--groc);
+        color: var(--negre);
+    }
 }
 
-.boto--secundari:hover {
-    background-color: var(--groc);
-    color: var(--negre);
-}
+
 
 /* ==========================================================
    HERO (portada de la pàgina principal)
