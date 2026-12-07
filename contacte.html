@@ -55,6 +55,172 @@
 
         <!-- Contingut principal de la pàgina (pendent de fer) -->
         <main>
+
+                    <main>
+
+            <!-- ===== CAPÇALERA DE LA PÀGINA: títol i introducció =====
+                 Reutilitza la classe .pagina-cap que ja està al CSS de la pàgina d'Història.
+                 Només hi ha un <h1> per pàgina. -->
+            <section class="pagina-cap">
+                <div class="contenidor">
+                    <h1>Contacte</h1>
+                    <p>
+                        Tens algun dubte sobre concerts, entrades o col·laboracions?
+                        Escriu-nos i et respondrem el més aviat possible.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ===== CONTINGUT: dades de contacte + mapa (esquerra) i formulari (dreta) =====
+                 La graella .contacte__graella posa les dues columnes una al costat de l'altra
+                 en escriptori, i una sota l'altra en mòbil i tauleta. -->
+            <section class="contacte">
+                <div class="contenidor contacte__graella">
+
+                    <!-- ---------- COLUMNA 1: DADES + MAPA ---------- -->
+                    <div class="contacte__info">
+                        <h2>On trobar-nos</h2>
+
+                        <!-- <address> és l'etiqueta semàntica per a dades de contacte.
+                             L'adreça i les dades són d'exemple (fictícies). -->
+                        <address>
+
+                            <!-- Adreça postal -->
+                            <div class="dada">
+                                <h3>Adreça</h3>
+                                <p>
+                                    Passeig Olímpic, 5-7<br>
+                                    08038 Barcelona
+                                </p>
+                            </div>
+
+                            <!-- Telèfon: href="tel:..." fa que en un mòbil es pugui trucar amb un toc.
+                                 El número del href va sense espais i amb el prefix del país (+34). -->
+                            <div class="dada">
+                                <h3>Telèfon</h3>
+                                <p><a href="tel:+34931234567">+34 931 234 567</a></p>
+                            </div>
+
+                            <!-- Correu: href="mailto:..." obre el programa de correu de l'usuari.
+                                 El domini .example és un domini reservat per a exemples. -->
+                            <div class="dada">
+                                <h3>Correu electrònic</h3>
+                                <p><a href="mailto:contacte@metallica.example">contacte@metallica.example</a></p>
+                            </div>
+                        </address>
+
+                        <!-- Mapa de Google Maps incrustat amb un <iframe>.
+                             El paràmetre q= indica el lloc que es mostra (canvia'l per una altra adreça si cal).
+                             output=embed és el que permet incrustar-lo sense clau d'API.
+                             loading="lazy" fa que el mapa només es carregui quan s'hi arriba fent scroll.
+                             El title descriu el mapa per als lectors de pantalla. -->
+                        <div class="mapa">
+                            <iframe
+                                src="https://maps.google.com/maps?q=Palau+Sant+Jordi,+Passeig+Ol%C3%ADmpic+5,+Barcelona&amp;output=embed"
+                                title="Mapa de Google Maps amb la ubicació de contacte a Barcelona"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- ---------- COLUMNA 2: FORMULARI ----------
+                         action="#" i method="get": no s'envia a cap servidor (no cal).
+                         En prémer "Enviar" amb tot correcte, el navegador només recarrega la pàgina.
+                         El navegador valida els camps abans d'enviar i mostra els seus propis avisos. -->
+                    <div class="contacte__formulari">
+                        <h2>Envia'ns un missatge</h2>
+
+                        <form class="formulari" action="#" method="get">
+
+                            <p class="formulari__nota">
+                                Els camps marcats amb <span class="camp__obligatori">*</span> són obligatoris.
+                            </p>
+
+                            <!-- ===== CAMP 1: NOM =====
+                                 required: no es pot deixar buit.
+                                 pattern: només lletres (amb accents), espais, apòstrofs, punts volats i guions, de 2 a 60 caràcters.
+                                 placeholder=" " (un espai) NO és un text visible: el CSS el fa servir amb
+                                 :placeholder-shown per saber si el camp encara està buit.
+                                 L'ordre dins de .camp importa: label, input i després l'error. -->
+                            <div class="camp">
+                                <label for="nom">Nom <span class="camp__obligatori">*</span></label>
+                                <input type="text" id="nom" name="nom"
+                                       required
+                                       pattern="[A-Za-zÀ-ÖØ-öø-ÿ' ·\-]{2,60}"
+                                       title="Només lletres, de 2 a 60 caràcters."
+                                       autocomplete="name"
+                                       placeholder=" ">
+                                <span class="camp__error">Escriu un nom vàlid (només lletres, mínim 2).</span>
+                            </div>
+
+                            <!-- ===== CAMP 2: TELÈFON =====
+                                 type="tel" mostra el teclat numèric en mòbil.
+                                 pattern: prefix +34 opcional, i després 9 xifres que comencin per 6, 7, 8 o 9. -->
+                            <div class="camp">
+                                <label for="telefon">Telèfon <span class="camp__obligatori">*</span></label>
+                                <input type="tel" id="telefon" name="telefon"
+                                       required
+                                       pattern="(\+34 ?)?[6-9][0-9]{8}"
+                                       title="9 xifres que comencin per 6, 7, 8 o 9. El prefix +34 és opcional."
+                                       autocomplete="tel"
+                                       inputmode="tel"
+                                       placeholder=" ">
+                                <span class="camp__error">Telèfon no vàlid: 9 xifres que comencin per 6, 7, 8 o 9 (ex. 612345678).</span>
+                            </div>
+
+                            <!-- ===== CAMP 3: CORREU ELECTRÒNIC =====
+                                 type="email" ja valida el format bàsic.
+                                 pattern afegeix una regla més estricta: obliga a tenir un punt i un domini final. -->
+                            <div class="camp">
+                                <label for="correu">Correu electrònic <span class="camp__obligatori">*</span></label>
+                                <input type="email" id="correu" name="correu"
+                                       required
+                                       pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                                       title="Un correu amb el format nom@domini.com"
+                                       autocomplete="email"
+                                       placeholder=" ">
+                                <span class="camp__error">Correu no vàlid. Exemple: nom@domini.com</span>
+                            </div>
+
+                            <!-- ===== CAMP 4: MOTIU DE CONTACTE =====
+                                 <select> amb required: la primera opció té value="" (buit),
+                                 així que obliga l'usuari a triar-ne una altra. -->
+                            <div class="camp">
+                                <label for="motiu">Motiu de contacte <span class="camp__obligatori">*</span></label>
+                                <select id="motiu" name="motiu" required>
+                                    <option value="">Selecciona un motiu</option>
+                                    <option value="general">Consulta general</option>
+                                    <option value="concerts">Concerts i entrades</option>
+                                    <option value="premsa">Premsa i col·laboracions</option>
+                                    <option value="merchandising">Merchandising</option>
+                                    <option value="altres">Altres</option>
+                                </select>
+                            </div>
+
+                            <!-- ===== CAMP 5: MISSATGE =====
+                                 minlength i maxlength limiten la longitud del text (de 10 a 500 caràcters). -->
+                            <div class="camp">
+                                <label for="missatge">Missatge <span class="camp__obligatori">*</span></label>
+                                <textarea id="missatge" name="missatge"
+                                          rows="5"
+                                          required
+                                          minlength="10"
+                                          maxlength="500"
+                                          placeholder=" "></textarea>
+                                <span class="camp__error">El missatge ha de tenir entre 10 i 500 caràcters.</span>
+                            </div>
+
+                            <!-- Botó d'enviar. Reutilitza les classes .boto del CSS general. -->
+                            <button type="submit" class="boto boto--principal">Enviar missatge</button>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
         </main>
 
         <!-- Peu de pàgina (pendent de fer) -->
