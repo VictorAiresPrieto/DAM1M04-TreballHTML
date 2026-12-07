@@ -432,9 +432,6 @@ button {
         color: var(--negre);
     }
 }
-
-
-
 /* ==========================================================
    HERO (portada de la pàgina principal)
    ========================================================== */
@@ -446,7 +443,6 @@ button {
     padding: 0;                  /* Anul·la el padding que la regla "section" dóna per defecte */
     overflow: hidden;
     background-color: var(--gris-fosc); /* Color de reserva mentre no hi hagi foto */
-
     /* Fotografia: ocupa tot el hero sense deformar-se */
     .hero__imatge {
         position: absolute;
@@ -457,7 +453,6 @@ button {
         object-position: center top; /* Si es retalla, es manté la part de dalt (les cares) */
         animation: hero-zoom 22s ease-in-out infinite alternate;
     }
-
     /* Capa fosca sobre la foto perquè el text es llegeixi bé */
     &::after {
         content: "";
@@ -465,21 +460,18 @@ button {
         inset: 0;
         background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.15));
     }
-
     /* El text va per sobre de la capa fosca (z-index més alt) */
     .hero__contingut {
         position: relative;
         z-index: 1;
         padding-block: 64px;
     }
-
     /* Títol principal: gran i groc. clamp(mínim, ideal, màxim) l'adapta a cada pantalla */
     h1 {
         color: var(--groc);
         font-size: clamp(3.5rem, 12vw, 8rem);
         line-height: 1;
     }
-
     /* Eslògan */
     .hero__eslogan {
         max-width: 24ch;             /* Limita l'amplada a uns 24 caràcters per línia */
@@ -487,21 +479,41 @@ button {
         font-size: clamp(1.4rem, 3.5vw, 2rem);
         line-height: 1.2;
     }
-
     /* ----------------------------------------------------------
        1. INTERRUPTOR DEL HERO (checkbox + :checked, sense JavaScript)
        El checkbox és el primer fill del .hero. El selector "~" afecta
        els germans que vénen DESPRÉS (la foto i el SVG).
        ---------------------------------------------------------- */
-
     /* Checkbox amagat visualment, però accessible amb teclat */
     .hero__check {
         position: absolute;
         width: 1px;
         height: 1px;
         opacity: 0;
+        &:checked + .hero__interruptor {
+            background-color: var(--groc);
+            color: var(--negre);
+            &::after {
+                content: ": activada";
+            }
+        }
+        /* Contorn blanc quan s'arriba amb el teclat */
+        &:focus-visible + .hero__interruptor {
+            outline: 3px solid var(--blanc);
+            outline-offset: 3px;
+        }
+        /* ----------------------------------------------------------
+        4. QUAN L'INTERRUPTOR ESTÀ DESMARCAT (animació desactivada)
+        - La foto es POSA EN PAUSA (animation-play-state) i manté la posició.
+        - El llamp es mostra sencer i quiet (animation: none).
+        ---------------------------------------------------------- */
+        &:not(:checked) ~ .hero__imatge {
+            animation-play-state: paused;
+        }
+        &:not(:checked) ~ .hero__llamp path {
+            animation: none;
+        }
     }
-
     /* El label és el botó visible, a dalt a l'esquerra del hero */
     .hero__interruptor {
         position: absolute;
@@ -516,45 +528,14 @@ button {
         border-radius: 999px;
         cursor: pointer;
         transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-
         /* El text de l'estat canvia amb CSS segons si el checkbox està marcat */
         &::after {
             content: ": desactivada";
         }
-
         &:hover {
             transform: scale(1.05);
         }
     }
-
-    .hero__check:checked + .hero__interruptor {
-        background-color: var(--groc);
-        color: var(--negre);
-
-        &::after {
-            content: ": activada";
-        }
-    }
-
-    /* Contorn blanc quan s'arriba amb el teclat */
-    .hero__check:focus-visible + .hero__interruptor {
-        outline: 3px solid var(--blanc);
-        outline-offset: 3px;
-    }
-
-    /* ----------------------------------------------------------
-       4. QUAN L'INTERRUPTOR ESTÀ DESMARCAT (animació desactivada)
-       - La foto es POSA EN PAUSA (animation-play-state) i manté la posició.
-       - El llamp es mostra sencer i quiet (animation: none).
-       ---------------------------------------------------------- */
-    .hero__check:not(:checked) ~ .hero__imatge {
-        animation-play-state: paused;
-    }
-
-    .hero__check:not(:checked) ~ .hero__llamp path {
-        animation: none;
-    }
-
     /* ----------------------------------------------------------
        3. ANIMACIÓ VECTORIAL SVG: llamp que es dibuixa i s'omple
        Es fa amb stroke-dashoffset (el traçat es "dibuixa") i fill-opacity
@@ -570,7 +551,6 @@ button {
         height: auto;
         filter: drop-shadow(0 0 12px rgba(255, 238, 0, 0.6)); /* Resplendor groc */
         pointer-events: none;                     /* No bloqueja clics al que hi ha a sota */
-
         path {
             fill: var(--groc);
             fill-opacity: 1;
@@ -583,20 +563,16 @@ button {
         }
     }
 }
-
 /* ==========================================================
    BARRA DE PROGRÉS I ANIMACIONS LIGADES AL SCROLL
    Només s'apliquen en navegadors que les suporten; als altres
    tot es veu normal, sense animar.
    ========================================================== */
-
 /* Barra de progrés: oculta per defecte */
 .progres {
     display: none;
 }
-
 @supports (animation-timeline: scroll()) {
-
     /* Barra de progrés: creix de 0 a 100% d'ample segons el scroll de TOTA la pàgina */
     .progres {
         display: block;
@@ -630,21 +606,23 @@ button {
 
     /* Si l'usuari ha marcat "Pausar animacions", les animacions de scroll NO es
        pausen: si es congelessin abans d'entrar, les targetes quedarien invisibles. */
-    body:has(#pausa-animacions:checked) .progres,
-    body:has(#pausa-animacions:checked) .promo__caratula,
-    body:has(#pausa-animacions:checked) .novetats .targeta,
-    body:has(#pausa-animacions:checked) .acces {
-        animation-play-state: running;
+    body {
+        &:has(#pausa-animacions:checked) {
+            .progres,
+            .promo__caratula,
+            .novetats .targeta,
+            .acces {
+                animation-play-state: running;
+            }
+        }
     }
 }
-
 /* ==========================================================
    PROMO (darrer àlbum)
    ========================================================== */
 .promo {
     background-color: var(--gris-fosc);
     padding: 48px 0;
-
     /* Graella: en mòbil, caràtula a dalt i text a sota */
     .promo__graella {
         display: flex;
@@ -652,7 +630,6 @@ button {
         gap: 32px;
         align-items: center;
     }
-
     .promo__caratula {
         display: block;
         width: 100%;
@@ -660,69 +637,58 @@ button {
         border-radius: 6px;
         flex: 1 1 100%;
     }
-
     h2 {
         margin-bottom: 12px;
         color: var(--groc);
         font-size: clamp(2.2rem, 6vw, 3.5rem);
     }
-
     p {
         max-width: 44ch;             /* Línies curtes = text més fàcil de llegir */
         margin-bottom: 24px;
         font-size: 1.25rem;
         line-height: 1.4;
     }
-
     /* Escriptori: caràtula a l'esquerra i text a la dreta */
     @media (min-width: 768px) {
         .promo__graella {
             gap: 56px;
         }
-
         .promo__caratula {
             flex: 1 1 45%;
         }
-
         .promo__text {
             flex: 1 1 55%;
         }
     }
 }
-
 /* ==========================================================
    NOVETATS (targetes)
    ========================================================== */
 .novetats {
     padding: 56px 0;
-
     h2 {
         margin-bottom: 28px;
         color: var(--groc);
         font-size: clamp(2.2rem, 6vw, 3.5rem);
     }
-
     /* Graella: 1 columna en mòbil */
     .novetats__graella {
         display: flex;
         flex-wrap: wrap;
         gap: 20px;
     }
-
     /* Escriptori: 3 columnes iguals */
     @media (min-width: 768px) {
         .novetats__graella .targeta {
             flex: 1 1 calc(33.333% - 13.333px);
         }
     }
-
     /* Cada targeta */
     .targeta {
         padding: 24px;
         background-color: var(--gris-fosc);
         border-top: 4px solid var(--groc);   /* Franja groga a la part superior */
         border-radius: 10px;
-
         /* Etiqueta petita (Àlbum, Gira, Single) */
         .targeta__categoria {
             display: inline-block;
@@ -730,24 +696,20 @@ button {
             color: var(--groc-taronja);
             font-size: 1.1rem;
         }
-
         h3 {
             margin-bottom: 10px;
             font-size: 1.8rem;
         }
-
         p {
             margin-bottom: 16px;
             font-size: 1.15rem;
             line-height: 1.4;
         }
-
         /* Enllaç dins de la targeta */
         .targeta__enllac {
             color: var(--groc);
             font-size: 1.15rem;
             text-decoration: underline;
-
             &:hover,
             &:focus-visible {
                 color: var(--groc-clar);
@@ -755,7 +717,6 @@ button {
         }
     }
 }
-
 /* Etiqueta petita (Àlbum, Gira, Single) - reutilitzada també a "Explora" */
 .targeta__categoria {
     display: inline-block;
@@ -763,7 +724,6 @@ button {
     color: var(--groc-taronja);
     font-size: 1.1rem;
 }
-
 /* ==========================================================
    PÀGINA PRINCIPAL: SECCIÓ "EXPLORA METALLICA"
    Una targeta per cada pàgina.
@@ -771,13 +731,11 @@ button {
 .acces-seccions {
     padding: 56px 0;
     background-color: var(--gris-fosc);
-
     h2 {
         margin-bottom: 28px;
         color: var(--groc);
         font-size: clamp(2.2rem, 6vw, 3.5rem);
     }
-
     /* Graella: 1 columna en mòbil.
        minmax(0, 1fr) evita que el contingut ampliï la columna. */
     .acces__graella {
@@ -785,21 +743,18 @@ button {
         flex-wrap: wrap;
         gap: 20px;
     }
-
     /* Tauleta: 2 columnes */
     @media (min-width: 600px) {
         .acces__graella .acces {
             flex: 1 1 calc(50% - 10px);
         }
     }
-
     /* Escriptori: 4 columnes */
     @media (min-width: 1100px) {
         .acces__graella .acces {
             flex: 1 1 calc(25% - 15px);
         }
     }
-
     /* Cada targeta d'accés */
     .acces {
         position: relative;                       /* Perquè l'enllaç estès (::after) es limiti a la targeta */
@@ -810,7 +765,6 @@ button {
         /* Es fa servir la propietat "translate" (i no "transform") perquè l'animació
            de scroll ja fa servir "transform" i les dues propietats no es trepitgen. */
         transition: translate 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-
         /* HOVER i FOCUS: la targeta puja una mica, la vora es posa groga i té resplendor */
         &:hover,
         &:focus-within {
@@ -818,65 +772,55 @@ button {
             border-color: var(--groc);
             box-shadow: 0 0 20px 3px rgba(255, 238, 0, 0.35);
         }
-
         h3 {
             margin-bottom: 10px;
             font-size: 1.7rem;
         }
-
         p {
             margin-bottom: 16px;
             font-size: 1.15rem;
             line-height: 1.4;
         }
-
         .acces__enllac {
             color: var(--groc);
             font-size: 1.2rem;
             text-decoration: underline;
-
             /* Enllaç estès: el ::after cobreix tota la targeta, així tota ella és clicable */
             &::after {
                 content: "";
                 position: absolute;
                 inset: 0;
             }
-
             /* El contorn de focus es dibuixa a tota la targeta, no només al text */
             &:focus-visible {
                 outline: none;
             }
         }
-
         &:has(.acces__enllac:focus-visible) {
             outline: 3px solid var(--blanc);
             outline-offset: 3px;
         }
     }
 }
-
 /* Si l'usuari ha demanat menys moviment al sistema, es desactiven les animacions */
 @media (prefers-reduced-motion: reduce) {
     .acces {
         animation: none !important;
         transition: none;
-    }
-
-    .acces:hover,
-    .acces:focus-within {
-        translate: none;
+        &:hover, &:focus-within {
+            translate: none;
+        }
     }
 }
-
 /* ==========================================================
    MÚSICA
    ========================================================== */
-.musica {
+.musica {    
+    overflow-x: clip;
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
     color: var(--groc-clar);
-
     h1 {
         color: var(--groc);
         font-size: 90px;
@@ -886,27 +830,22 @@ button {
         padding-bottom: 10px;
         text-shadow: 4px 4px 6px var(--groc-taronja);
     }
-
     h2 {
         color: var(--groc);
         font-size: 35px;
     }
-
     p {
         font-size: 15px;
         font-style: italic;
     }
-
     div > section {
         max-width: calc(100% - 380px);
     }
-
     @media (max-width: 1300px) {
         div > section {
             max-width: 100%;
         }
     }
-
     div {
         display: flex;
         flex-wrap: wrap;
@@ -915,7 +854,6 @@ button {
         justify-content: center;
         align-items: center;
         margin-top: 0px;
-
         .albums {
             display: flex;
             flex-direction: column;
@@ -923,64 +861,52 @@ button {
             width: 380px;
             height: 100%;
             padding: 20px;
-
             ul {
                 padding: 0px 25px;
             }
-
             a {
                 color: inherit;
             }
-
             li:hover {
                 text-decoration: underline;
                 color: var(--groc);
             }
+            &:hover {
+                text-shadow: 2px 2px 10px var(--groc-taronja);
+            }
         }
-
-        .albums:hover {
-            text-shadow: 2px 2px 10px var(--groc-taronja);
-        }
-
         @media (max-width: 1300px) {
             .albums {
                 width: 100%;
                 border-radius: 0px;
                 background: linear-gradient(var(--negre), var(--gris-fosc));
-
                 h2 {
                     align-self: center;
                 }
-
                 ul {
                     column-count: 2;
                     column-gap: 30px;
                     list-style: none;
                 }
-
                 li {
                     flex: 0 0 40%;
                     text-align: center;
                 }
             }
-
             > section {
                 background: linear-gradient(var(--gris-fosc), var(--gris-clar));
             }
         }
-
         .disc {
             display: flex;
             position: relative;
             padding: 10px;
             background: lin;
             width: 100%;
-
             .pack {
                 position: relative;
                 flex: 0 0 25%;
                 left: calc(var(--i) * -10%);
-
                 img {
                     display: block;
                     width: 100%;
@@ -988,7 +914,6 @@ button {
                     border-radius: 20px;
                     box-shadow: 0px 0px 5px var(--groc-clar);
                 }
-
                 audio {
                     position: absolute;
                     top: 50%;
@@ -1000,32 +925,28 @@ button {
                     transform-origin: 26px 50%;
                     transform: translateY(-50%) scale(calc(tan(atan2(4cqw, 40px))));
                 }
-            }
-
-            .pack:hover {
-                z-index: 1;
-
-                img {
-                    transform: scale(1.1);
-                    border-radius: 50%;
-                    box-shadow: 0 0 20px 5px var(--groc-clar);
-                    mask-image: radial-gradient(transparent 20%, var(--groc-clar) 20%);
-                    mask-clip: no-clip;
-                    animation: vinilo 4s linear infinite;
-                }
-
-                audio {
-                    opacity: 1;
+                &:hover {
+                    z-index: 1;
+                    img {
+                        transform: scale(1.1);
+                        border-radius: 50%;
+                        box-shadow: 0 0 20px 5px var(--groc-clar);
+                        mask-image: radial-gradient(transparent 20%, var(--groc-clar) 20%);
+                        mask-clip: no-clip;
+                        animation: vinilo 4s linear infinite;
+                    }
+                    audio {
+                        opacity: 1;
+                    }
                 }
             }
+
         }
     }
 }
-
 .album {
     background: linear-gradient(to right, transparent, var(--gris-fosc));
     color: var(--groc);
-
     article {
         border-top-color: var(--gris-clar);
         border-top-style: solid;
@@ -1035,17 +956,14 @@ button {
         max-height: 500px;
         min-height: 0;
         gap: 0px 50px;
-
         img {
             height: clamp(0px, 20vw ,500px);
         }
-
         > div {
             display: flex;
             flex-direction: column;
             flex: 1;
         }
-
         .tabs {
             display: flex;
             width: 100%;
@@ -1053,89 +971,77 @@ button {
             justify-content: center;
             gap: 25px;
             align-items: center;
-
             h2 {
                 font-size: clamp(2rem, 6vw, 100px);
                 text-shadow: 4px 4px 6px var(--groc-taronja);
             }
-
             input {
                 display: none;
             }
-
             label {
                 font-size: clamp(1.2rem, 3vw, 50px);
                 text-decoration: underline;
                 font-style: italic;
                 text-shadow: 4px 4px 6px var(--groc-taronja);
+                &:hover {
+                    text-decoration: none;
+                    color: var(--groc-clar) !important;
+                }
             }
 
-            label:hover {
-                text-decoration: none;
-                color: var(--groc-clar) !important;
-            }
         }
-
         .info,
         .tracks {
             display: none;
         }
-    }
-
-    article:has(input[value="info"]:checked) {
-        label:nth-child(3) {
-            color: var(--groc-taronja);
-        }
-
-        .info {
-            display: flex;
-            flex: 1;
-            justify-content: center;
-            align-items: center;
-            height: 75%;
-            width: 100%;
-
-            .summary {
-                width: 75%;
-                height: 100%;
-                padding: 10px;
-                font-size: clamp(20px, 2vw, 40px);
+        &:has(input[value="info"]:checked) {
+            label:nth-child(3) {
+                color: var(--groc-taronja);
             }
-
-            .members {
-                width: 25%;
-                padding: 10px;
-                list-style: none;
-                font-size: clamp(15px, 2vw, 30px);
-            }
-        }
-    }
-
-    article:has(input[value="tracks"]:checked) {
-        label:last-child {
-            color: var(--groc-taronja);
-        }
-
-        .tracks {
-            display: flex;
-            height: 75%;
-            width: 100%;
-            padding: 20px;
-            font-size: clamp(20px, 2vw, 40px);
-            justify-content: center;
-            align-items: center;
-
-            ol {
+            .info {
                 display: flex;
-                flex-direction: row;
-                flex-wrap: wrap;
-                height: 100%;
-                gap: 20px 80px;
+                flex: 1;
+                justify-content: center;
+                align-items: center;
+                height: 75%;
+                width: 100%;
+                .summary {
+                    width: 75%;
+                    height: 100%;
+                    padding: 10px;
+                    font-size: clamp(20px, 2vw, 40px);
+                }
+                .members {
+                    width: 25%;
+                    padding: 10px;
+                    list-style: none;
+                    font-size: clamp(15px, 2vw, 30px);
+                }
+            }
+        }
+        &:has(input[value="tracks"]:checked) {
+            label:last-child {
+                color: var(--groc-taronja);
+            }
+            .tracks {
+                display: flex;
+                height: 75%;
+                width: 100%;
+                padding: 20px;
+                font-size: clamp(20px, 2vw, 40px);
+                justify-content: center;
+                align-items: center;
+                ol {
+                    display: flex;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    height: 100%;
+                    gap: 20px 80px;
+                }
             }
         }
     }
 }
-
 /* ==========================================================
    PÀGINA DE CONCERTS
    ========================================================== */
@@ -1144,36 +1050,30 @@ button {
     margin: 0 auto;
     padding: 0 1rem 3rem;
     color: var(--groc);
-
     .concerts__titol {
         text-align: center;
         padding: 3rem 1rem 1.5rem;
-
         h1 {
             margin: 0;
             font-size: clamp(2rem, 6vw, 4.5rem);
             text-shadow: 4px 4px 6px var(--groc-taronja);
         }
-
         p {
             margin: 0.5rem 0 0;
             color: var(--groc-clar);
         }
     }
-
     > input[type="radio"] {
         position: absolute;
         opacity: 0;
         pointer-events: none;
     }
-
     .filtres {
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
         gap: 1rem;
         margin: 1rem 0 2rem;
-
         label {
             padding: 0.6rem 1.6rem;
             border: 2px solid var(--groc-taronja);
@@ -1181,25 +1081,21 @@ button {
             font-size: 1.1rem;
             cursor: pointer;
             transition: background-color 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
-        }
-
-        label:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 10px var(--groc);
-        }
-
-        label:active {
-            transform: scale(0.95);
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 4px 10px var(--groc);
+            }
+            &:active {
+                transform: scale(0.95);
+            }
         }
     }
-
     .llista {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         gap: 1.5rem;
     }
-
     .card {
         --color: var(--verd);
         --color-clar: var(--verd-clar);
@@ -1216,61 +1112,50 @@ button {
         border-radius: 14px;
         background: linear-gradient(var(--color), var(--gris-fosc), var(--gris-fosc));
         animation: apareix 0.5s ease both;
-
-        .dia,
-        .mes {
+        .dia,.mes {
             color: var(--color-clar);
             text-shadow: 3px 3px 5px var(--color);
         }
-
         .dia {
             font-size: 3.5rem;
             font-weight: bold;
             line-height: 1;
         }
-
         .mes {
             font-size: 25px;
         }
-
         .data {
             display: flex;
             align-items: baseline;
             gap: 10px;
         }
-
         .info h2 {
             font-size: 30px;
         }
-
         .recinte {
             margin: 0.2rem 0 0.8rem;
             color: var(--groc-clar);
         }
-
         .estat {
             display: inline-flex;
             align-items: center;
             gap: 10px;
             margin: 0;
             color: var(--color-clar);
+            &::before {
+                content: "";
+                width: 0.7rem;
+                height: 0.7rem;
+                border-radius: 50%;
+                background: var(--color);
+            }
         }
-
-        .estat::before {
-            content: "";
-            width: 0.7rem;
-            height: 0.7rem;
-            border-radius: 50%;
-            background: var(--color);
-        }
-
         .botons {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 0.6rem;
             margin-top: auto;
-
             .btn {
                 flex: 1 1 120px;
                 padding: 0.7rem 1rem;
@@ -1280,34 +1165,30 @@ button {
                 text-align: center;
                 text-decoration: none;
                 transition: background-color 0.3s, color 0.3s, transform 0.2s;
-            }
+                &:hover {
+                    background: var(--groc-taronja);
+                    color: var(--negre);
+                    transform: translateY(-2px);
+                }
 
-            .btn:hover {
-                background: var(--groc-taronja);
-                color: var(--negre);
-                transform: translateY(-2px);
-            }
+                &:active {
+                    transform: scale(0.96);
+                }
 
-            .btn:active {
-                transform: scale(0.96);
+                &:focus-visible {
+                    outline: 3px solid var(--groc-clar);
+                    outline-offset: 2px;
+                }
             }
-
-            .btn:focus-visible {
-                outline: 3px solid var(--groc-clar);
-                outline-offset: 2px;
-            }
-
             .btn-primari {
                 background: var(--groc-taronja);
                 color: var(--negre);
                 font-weight: bold;
+                &:hover {
+                    background: var(--groc-clar);
+                    border-color: var(--groc-clar);
+                }
             }
-
-            .btn-primari:hover {
-                background: var(--groc-clar);
-                border-color: var(--groc-clar);
-            }
-
             .btn-desactivat,
             .btn-desactivat:hover {
                 background: var(--vermell);
@@ -1318,7 +1199,6 @@ button {
             }
         }
     }
-
     &::after {
         content: var(--etiqueta);
         position: absolute;
@@ -1335,53 +1215,44 @@ button {
         transform: rotate(40deg);
         box-shadow: 0 2px 6px var(--color-clar);
     }
-
     .esgotat {
         --color: var(--vermell);
         --color-clar: var(--vermell-clar);
         --etiqueta: "ESGOTAT";
     }
-
     .passat {
         --color: var(--gris-clar);
         --color-clar: var(--gris-clar);
         --etiqueta: "PASSAT";
-
-        .dia,
-        .mes {
+        .dia,.mes {
             color: var(--gris-fosc);
         }
-
         &::after {
             background: var(--gris-fosc);
         }
     }
+    &:has(#f-tots:checked) label[for="f-tots"],
+    &:has(#f-proxims:checked) label[for="f-proxims"],
+    &:has(#f-disponibles:checked) label[for="f-disponibles"],
+    &:has(#f-esgotats:checked) label[for="f-esgotats"] {
+        background: var(--groc-taronja);
+        color: var(--negre);
+        font-weight: bold;
+    }
+    &:has(#f-tots:focus-visible) label[for="f-tots"],
+    &:has(#f-proxims:focus-visible) label[for="f-proxims"],
+    &:has(#f-disponibles:focus-visible) label[for="f-disponibles"],
+    &:has(#f-esgotats:focus-visible) label[for="f-esgotats"] {
+        outline: 3px solid var(--groc-clar);
+        outline-offset: 3px;
+    }
+    &:has(#f-proxims:checked) .card:not(.proxim),
+    &:has(#f-disponibles:checked) .card:not(.proxim),
+    &:has(#f-disponibles:checked) .card.esgotat,
+    &:has(#f-esgotats:checked) .card:not(.esgotat) {
+        display: none;
+    }
 }
-
-.concerts:has(#f-tots:checked) label[for="f-tots"],
-.concerts:has(#f-proxims:checked) label[for="f-proxims"],
-.concerts:has(#f-disponibles:checked) label[for="f-disponibles"],
-.concerts:has(#f-esgotats:checked) label[for="f-esgotats"] {
-    background: var(--groc-taronja);
-    color: var(--negre);
-    font-weight: bold;
-}
-
-.concerts:has(#f-tots:focus-visible) label[for="f-tots"],
-.concerts:has(#f-proxims:focus-visible) label[for="f-proxims"],
-.concerts:has(#f-disponibles:focus-visible) label[for="f-disponibles"],
-.concerts:has(#f-esgotats:focus-visible) label[for="f-esgotats"] {
-    outline: 3px solid var(--groc-clar);
-    outline-offset: 3px;
-}
-
-.concerts:has(#f-proxims:checked) .card:not(.proxim),
-.concerts:has(#f-disponibles:checked) .card:not(.proxim),
-.concerts:has(#f-disponibles:checked) .card.esgotat,
-.concerts:has(#f-esgotats:checked) .card:not(.esgotat) {
-    display: none;
-}
-
 /* ==========================================================
    PEU DE PÀGINA
    ========================================================== */
@@ -1397,7 +1268,6 @@ footer {
     border-top-style: solid;
     border-top-width: 4px;
     border-top-color: var(--groc);
-
     /* Enllaços de xarxes socials */
     .links {
         display: flex;
@@ -1411,21 +1281,18 @@ footer {
         overflow-x: hidden;
         overflow-y: auto;
         min-width: 0;
-
         img {
             display: block;
             height: 40px;
             padding: 2px;
             filter: grayscale(100%) brightness(80%) contrast(300%) invert();
-        }
-
-        img:hover {
-            filter: grayscale(0%) brightness(100%) contrast(100%);
-            background: radial-gradient(circle at center, var(--groc), var(--negre));
-            border-radius: 5px;
+            &:hover {
+                filter: grayscale(0%) brightness(100%) contrast(100%);
+                background: radial-gradient(circle at center, var(--groc), var(--negre));
+                border-radius: 5px;
+            }
         }
     }
-
     /* Copyright */
     .copy {
         flex-shrink: 0;
@@ -1435,11 +1302,9 @@ footer {
         border-left-style: solid;
     }
 }
-
 /* ==========================================================
    PÀGINA D'HISTÒRIA
    ========================================================== */
-
 /* ----------------------------------------------------------
    CAPÇALERA DE PÀGINA (.pagina-cap)
    Franja amb el títol i la introducció a l'inici de la pàgina.
@@ -1449,21 +1314,18 @@ footer {
     padding: 56px 0 40px;
     background-color: var(--negre);
     border-bottom: 4px solid var(--groc);
-
     h1 {
         margin-bottom: 12px;
         color: var(--groc);
         font-size: clamp(2.8rem, 9vw, 5.5rem);
         line-height: 1;
     }
-
     p {
         max-width: 50ch;
         font-size: 1.3rem;
         line-height: 1.4;
     }
 }
-
 /* ----------------------------------------------------------
    CARRUSEL D'IMATGES SENSE JAVASCRIPT (.etapes i .carrusel)
    Funciona amb radios: el radio marcat (:checked) decideix
@@ -1472,18 +1334,15 @@ footer {
 .etapes {
     padding: 56px 0;
     background-color: var(--gris-fosc);
-
     h2 {
         margin-bottom: 28px;
         color: var(--groc);
         font-size: clamp(2.2rem, 6vw, 3.5rem);
     }
-
     /* Caixa general del carrusel */
     .carrusel {
         position: relative;
         max-width: 960px;
-
         /* Els radios estan amagats visualment però continuen sent accessibles amb teclat */
         > input {
             position: absolute;
@@ -1491,19 +1350,16 @@ footer {
             height: 1px;
             opacity: 0;
         }
-
         /* Finestra: només deixa veure una diapositiva; la resta queda tallada */
         .carrusel__finestra {
             overflow: hidden;
             border: 3px solid var(--groc);
             border-radius: 10px;
             background-color: var(--negre);
-
             /* Pista: fila de 4 diapositives. Es desplaça en lateral amb transform */
             .carrusel__pista {
                 display: flex;
                 transition: transform 0.7s ease; /* TRANSICIÓ SUAU entre diapositives */
-
                 /* Cada diapositiva ocupa el 100% de la finestra */
                 .carrusel__diapositiva {
                     position: relative;
@@ -1512,13 +1368,11 @@ footer {
                     overflow: hidden;                         /* L'animació de zoom no surt de la diapositiva */
                     opacity: 0.35;                            /* Les diapositives inactives es veuen atenuades */
                     transition: opacity 0.7s ease;
-
                     @media (min-width: 768px) {
                         & {
                             aspect-ratio: 16 / 9;                 /* Més panoràmica en escriptori */
                         }
                     }
-
                     /* Imatge de la diapositiva, amb zoom lent continu */
                     img {
                         display: block;
@@ -1527,7 +1381,6 @@ footer {
                         object-fit: cover;
                         animation: zoom-lent 14s ease-in-out infinite alternate;
                     }
-
                     /* Text sobre la imatge, amb degradat fosc perquè es llegeixi */
                     figcaption {
                         position: absolute;
@@ -1536,19 +1389,16 @@ footer {
                         bottom: 0;
                         padding: 56px 64px 24px;                  /* Els 64px laterals deixen lloc a les fletxes */
                         background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0));
-
                         h3 {
                             color: var(--groc);
                             font-size: clamp(1.5rem, 4vw, 2.2rem);
                         }
-
                         p {
                             max-width: 60ch;
                             font-size: 1.1rem;
                             line-height: 1.3;
                         }
                     }
-
                     /* Fletxes anterior / següent (labels dins de cada diapositiva) */
                     .carrusel__fletxa {
                         position: absolute;
@@ -1565,30 +1415,25 @@ footer {
                         border-radius: 50%;
                         cursor: pointer;
                         transition: background-color 0.2s ease, transform 0.2s ease;
-
                         &:hover {
                             background-color: var(--groc-taronja);
                             transform: translateY(-50%) scale(1.1);
                         }
                     }
-
                     .carrusel__fletxa--anterior {
                         left: 12px;
                     }
-
                     .carrusel__fletxa--seguent {
                         right: 12px;
                     }
                 }
             }
-
             /* Punts de navegació sota el carrusel */
             .carrusel__punts {
                 display: flex;
                 justify-content: center;
                 gap: 14px;
                 margin-top: 16px;
-
                 label {
                     width: 18px;
                     height: 18px;
@@ -1596,33 +1441,32 @@ footer {
                     border-radius: 50%;
                     cursor: pointer;
                     transition: background-color 0.3s ease, transform 0.3s ease;
-
                     &:hover {
                         background-color: var(--groc-clar);
                     }
                 }
             }
         }
+        /* Altre ús d'animation-play-state: el zoom del carrusel es
+        pausa mentre el ratolí és a sobre i es reprèn en sortir. */
+        &:hover .carrusel__diapositiva img {
+            animation-play-state: paused;
+        }
     }
 }
-
 /* Moviment de la pista segons el radio marcat */
 #slide-1:checked ~ .carrusel__finestra .carrusel__pista {
     transform: translateX(0);
 }
-
 #slide-2:checked ~ .carrusel__finestra .carrusel__pista {
     transform: translateX(-100%);
 }
-
 #slide-3:checked ~ .carrusel__finestra .carrusel__pista {
     transform: translateX(-200%);
 }
-
 #slide-4:checked ~ .carrusel__finestra .carrusel__pista {
     transform: translateX(-300%);
 }
-
 /* La diapositiva activa recupera tota l'opacitat */
 #slide-1:checked ~ .carrusel__finestra .carrusel__diapositiva:nth-child(1),
 #slide-2:checked ~ .carrusel__finestra .carrusel__diapositiva:nth-child(2),
@@ -1630,7 +1474,6 @@ footer {
 #slide-4:checked ~ .carrusel__finestra .carrusel__diapositiva:nth-child(4) {
     opacity: 1;
 }
-
 /* El punt de la diapositiva activa es veu ple i una mica més gran */
 #slide-1:checked ~ .carrusel__punts label[for="slide-1"],
 #slide-2:checked ~ .carrusel__punts label[for="slide-2"],
@@ -1639,7 +1482,6 @@ footer {
     background-color: var(--groc);
     transform: scale(1.3);
 }
-
 /* Focus del teclat (accessibilitat): contorn blanc al punt corresponent */
 #slide-1:focus-visible ~ .carrusel__punts label[for="slide-1"],
 #slide-2:focus-visible ~ .carrusel__punts label[for="slide-2"],
@@ -1648,13 +1490,6 @@ footer {
     outline: 3px solid var(--blanc);
     outline-offset: 3px;
 }
-
-/* Altre ús d'animation-play-state: el zoom del carrusel es
-   pausa mentre el ratolí és a sobre i es reprèn en sortir. */
-.carrusel:hover .carrusel__diapositiva img {
-    animation-play-state: paused;
-}
-
 /* ----------------------------------------------------------
    CRONOLOGIA AMB IMATGES (.inicis i .cronologia)
    Llista ordenada amb una línia groga vertical a l'esquerra,
@@ -1662,14 +1497,12 @@ footer {
    ---------------------------------------------------------- */
 .inicis {
     padding: 56px 0;
-
     h2 {
         margin-bottom: 32px;
         color: var(--groc);
         font-size: clamp(2.2rem, 6vw, 3.5rem);
         text-align: center;
     }
-
     /* La llista: treu els números per defecte i dibuixa la línia vertical */
     .cronologia {
         list-style: none;
@@ -1677,7 +1510,6 @@ footer {
         padding: 0;
         margin: 0 auto;
         position: relative;
-
         /* Línia vertical al centre de la cronologia */
         &::before {
             content: "";
@@ -1690,7 +1522,6 @@ footer {
             transform: translateX(-50%);
             z-index: 0;
         }
-
         /* Cada fet: imatge i text una al costat de l'altra (desktop) */
         .cronologia__fet {
             position: relative;
@@ -1699,11 +1530,9 @@ footer {
             margin-bottom: 48px;
             align-items: center;
             z-index: 1;
-
             &:last-child {
                 margin-bottom: 0;
             }
-
             /* Punt groc al centre de la línia (desktop) */
             &::before {
                 content: "";
@@ -1718,7 +1547,6 @@ footer {
                 transform: translate(-50%, -50%);
                 z-index: 2;
             }
-
             /* Imatge de cada fet */
             .cronologia__imatge {
                 display: block;
@@ -1732,37 +1560,31 @@ footer {
                 border-radius: 10px;
                 transition: transform 0.4s ease, filter 0.4s ease;
             }
-
             /* En passar el ratolí, la imatge es gira i creix una mica */
             &:hover .cronologia__imatge {
                 transform: rotate(-2deg) scale(1.05);
                 filter: brightness(1.15);
             }
-
             .cronologia__text {
                 flex: 1 1 auto;
                 max-width: 62ch;
-            }
-
-            /* La data (<time>) de cada fet */
-            .cronologia__text time {
-                display: block;
-                margin-bottom: 4px;
-                color: var(--groc-taronja);
-                font-size: 1.2rem;
-            }
-
-            .cronologia__text h3 {
-                margin-bottom: 8px;
-                font-size: 1.8rem;
-            }
-
-            .cronologia__text p {
-                font-size: 1.15rem;
-                line-height: 1.5;
+                /* La data (<time>) de cada fet */
+                time {
+                    display: block;
+                    margin-bottom: 4px;
+                    color: var(--groc-taronja);
+                    font-size: 1.2rem;
+                }
+                h3 {
+                    margin-bottom: 8px;
+                    font-size: 1.8rem;
+                }
+                p {
+                    font-size: 1.15rem;
+                    line-height: 1.5;
+                }
             }
         }
-
         /* Mòbils: apilats, línia i punts centrats a la barra */
         @media (max-width: 767px) {
             &::before {
@@ -1772,57 +1594,46 @@ footer {
                 bottom: 0;
                 transform: none;
             }
-
             .cronologia__fet {
                 flex-direction: column;
                 align-items: flex-start;
+                &::before {
+                    left: 16px;           /* Centrat sobre la barra */
+                    top: 0;               /* Pins al primer de cada element (mòbil) */
+                    transform: none;
+                }
             }
-
-            .cronologia__fet::before {
-                left: 16px;           /* Centrat sobre la barra */
-                top: 0;               /* Pins al primer de cada element (mòbil) */
-                transform: none;
-            }
-
             .cronologia__imatge,
             .cronologia__text {
                 margin-left: 64px;    /* Contingut a la dret de la barra + punt */
             }
-
             .cronologia__imatge {
                 width: 100%;
                 max-width: none;
             }
         }
-
         /* Escriptori: una a l'esquerra, una a la dreta */
         @media (min-width: 768px) {
             .cronologia__fet {
                 gap: 140px;
-            }
-
-            .cronologia__fet:nth-child(odd) {
-                flex-direction: row;
-            }
-
-            .cronologia__fet:nth-child(odd) .cronologia__imatge {
-                margin-left: 60px;   /* Imatge propera a la barra central */
-            }
-
-            .cronologia__fet:nth-child(even) {
-                flex-direction: row-reverse;
-            }
-
-            .cronologia__fet:nth-child(even) .cronologia__imatge {
-                margin-right: 60px;  /* Imatge propera a la barra central */
-            }
-            .cronologia__fet:nth-child(even) .cronologia__text {
-                text-align: right;
+                &:nth-child(odd) {
+                    flex-direction: row-reverse;
+                    .cronologia__imatge {
+                        margin-left: 60px;   /* Imatge propera a la barra central */
+                    }
+                }
+                &:nth-child(even) {
+                    .cronologia__imatge {
+                        margin-right: 60px;  /* Imatge propera a la barra central */
+                    }
+                    .cronologia__text {
+                        text-align: right;
+                    }
+                }
             }
         }
     }
 }
-
 /* ==========================================================
    DISCOS AMB TEXT REVELAT (.discs i .disc)
    Per defecte (mòbil i tauleta tàctil): la caràtula i, a sota,
@@ -1833,20 +1644,17 @@ footer {
 .discs {
     padding: 56px 0;
     background-color: var(--gris-fosc);
-
     h2 {
         margin-bottom: 12px;
         color: var(--groc);
         font-size: clamp(2.2rem, 6vw, 3.5rem);
     }
-
     .discs__intro {
         max-width: 55ch;
         margin-bottom: 32px;
         font-size: 1.2rem;
         line-height: 1.4;
     }
-
     /* Graella: 1 columna en mòbil.
        Flex wrap per assegurar que el text no trinqui la pàgina */
     .discs__graella {
@@ -1854,21 +1662,18 @@ footer {
         flex-wrap: wrap;
         gap: 24px;
     }
-
     /* Tauleta: 2 columnes */
     @media (min-width: 600px) {
         .discs__graella .disc {
             flex: 1 1 calc(50% - 12px);
         }
     }
-
     /* Escriptori: 3 columnes */
     @media (min-width: 992px) {
         .discs__graella .disc {
             flex: 1 1 calc(33.333% - 16px);
         }
     }
-
     /* Targeta de cada disc (versió tàctil: caràtula a dalt, text a sota) */
     .disc {
         position: relative;
@@ -1876,7 +1681,6 @@ footer {
         background-color: var(--negre);
         border: 3px solid var(--groc);
         border-radius: 10px;
-
         /* Caràtula quadrada */
         img {
             display: block;
@@ -1885,50 +1689,53 @@ footer {
             object-fit: cover;
             transition: filter 0.4s ease;
         }
-
         /* Text de la història: visible sota la caràtula */
         .disc__historia {
             padding: 16px;
-
             h3 {
                 color: var(--groc);
                 font-size: 1.6rem;
             }
-
             .disc__any {
                 display: block;
                 margin-bottom: 8px;
                 color: var(--groc-taronja);
                 font-size: 1.1rem;
             }
-
             p {
                 font-size: 1.05rem;
                 line-height: 1.4;
             }
         }
-
         /* Contorn blanc quan s'arriba al disc amb el teclat */
         &:focus-visible {
             outline: 3px solid var(--blanc);
             outline-offset: 3px;
         }
     }
-
     /* ----- DISPOSITIUS AMB RATOLÍ: el text es revela damunt la caràtula -----
-       (hover: hover) i (pointer: fine) només es compleixen amb ratolí o trackpad.
-       Així el mòbil i l'iPad sense ratolí no entren aquí. */
+    (hover: hover) i (pointer: fine) només es compleixen amb ratolí o trackpad.
+    Així el mòbil i l'iPad sense ratolí no entren aquí. */
     @media (hover: hover) and (pointer: fine) {
         .disc {
             aspect-ratio: 1 / 1;                  /* Quadrat, com una caràtula */
             cursor: pointer;
+            img {
+                height: 100%;
+                aspect-ratio: auto;
+            }
+            /* Revelar el text: ratolí o teclat */
+            &:hover, &:focus-within {
+                .disc__historia {
+                    opacity: 1;
+                    transform: translateY(0);
+                }            
+                /* La caràtula s'enfosqueix mentre es mostra el text */
+                img {
+                    filter: brightness(0.4);
+                }
+            }
         }
-
-        .disc img {
-            height: 100%;
-            aspect-ratio: auto;
-        }
-
         /* El text tapa la caràtula, però està amagat a baix */
         .disc__historia {
             position: absolute;
@@ -1942,39 +1749,22 @@ footer {
             opacity: 0;
             transform: translateY(100%);
             transition: transform 0.4s ease, opacity 0.4s ease;
-
             h3 {
                 font-size: 1.4rem;
             }
-
             p {
                 font-size: 0.95rem;
                 line-height: 1.3;
             }
         }
-
-        /* Revelar el text: ratolí o teclat */
-        .disc:hover .disc__historia,
-        .disc:focus-within .disc__historia {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* La caràtula s'enfosqueix mentre es mostra el text */
-        .disc:hover img,
-        .disc:focus-within img {
-            filter: brightness(0.4);
-        }
     }
 }
-
 /* ==========================================================
    PÀGINA DE CONTACTE
    (reutilitza .pagina-cap, definida a la secció d'Història)
    ========================================================== */
 .contacte {
     padding: 56px 0;
-
     /* Graella: 1 columna en mòbil i tauleta, 2 columnes en escriptori.
        minmax(0, 1fr) evita que el contingut (iframe, camps) ampliï la columna. */
     .contacte__graella {
@@ -1982,52 +1772,42 @@ footer {
         flex-wrap: wrap;
         gap: 40px;
     }
-
     @media (min-width: 992px) {
         .contacte__graella {
             gap: 56px;
             align-items: start;
         }
-
         .contacte__info {
             flex: 1 1 0;
         }
-
         .contacte__formulari {
             flex: 1.1 1 0;
         }
     }
-
     h2 {
         margin-bottom: 20px;
         color: var(--groc);
         font-size: clamp(2rem, 5vw, 3rem);
     }
-
     /* ----------------------------------------------------------
        DADES DE CONTACTE (adreça, telèfon i correu)
        ---------------------------------------------------------- */
-
     /* <address> es mostra en cursiva per defecte: ho treiem */
     address {
         font-style: normal;
     }
-
     .dada {
         margin-bottom: 20px;
-
         /* Títol petit de cada dada (Adreça, Telèfon...) */
         h3 {
             margin-bottom: 4px;
             color: var(--groc-taronja);
             font-size: 1.3rem;
         }
-
         p {
             font-size: 1.25rem;
             line-height: 1.4;
         }
-
         /* Enllaços tel: i mailto: */
         a {
             display: inline-block;
@@ -2036,20 +1816,17 @@ footer {
             text-decoration: underline;
             overflow-wrap: anywhere;      /* Evita que un correu llarg surti de la pantalla */
             transition: color 0.2s ease;
-
             &:hover,
             &:focus-visible {
                 color: var(--groc-clar);
             }
         }
     }
-
     /* ----------------------------------------------------------
        MAPA DE GOOGLE MAPS
        ---------------------------------------------------------- */
     .mapa {
         margin-top: 28px;
-
         iframe {
             display: block;
             width: 100%;
@@ -2059,7 +1836,6 @@ footer {
             background-color: var(--gris-fosc);
         }
     }
-
     /* ----------------------------------------------------------
        FORMULARI
        ---------------------------------------------------------- */
@@ -2067,27 +1843,22 @@ footer {
         /* Colors de validació, només per al formulari */
         --color-valid: #3ddc84;
         --color-invalid: #ff5a4d;
-
         padding: 28px 24px;
         background-color: var(--gris-fosc);
         border-top: 4px solid var(--groc);
         border-radius: 10px;
         color-scheme: dark;           /* Fa que el desplegable i la barra del textarea siguin foscos */
-
         .formulari__nota {
             margin-bottom: 20px;
             font-size: 1.1rem;
         }
-
         /* Asterisc dels camps obligatoris */
         .camp__obligatori {
             color: var(--groc-taronja);
         }
-
         /* Cada camp (etiqueta + control + missatge d'error) */
         .camp {
             margin-bottom: 22px;
-
             /* Etiqueta: canvia de color i es desplaça una mica quan el camp té el focus */
             label {
                 display: block;
@@ -2096,12 +1867,10 @@ footer {
                 font-size: 1.2rem;
                 transition: color 0.3s ease, transform 0.3s ease;
             }
-
             &:focus-within label {
                 color: var(--groc);
                 transform: translateX(4px);
             }
-
             /* Aspecte base dels tres tipus de control */
             input,
             select,
@@ -2119,56 +1888,46 @@ footer {
                             box-shadow 0.3s ease,
                             background-color 0.3s ease,
                             transform 0.3s ease;
+                /* ----- FOCUS: borda groga, resplandor i petita pujada ----- */
+                &:focus {
+                    outline: 3px solid transparent;   /* Es manté visible en mode d'alt contrast */
+                    outline-offset: 2px;
+                    border-color: var(--groc);
+                    background-color: #111111;
+                    box-shadow: 0 0 0 4px rgba(255, 238, 0, 0.25);
+                    transform: translateY(-2px);
+                }
             }
-
             textarea {
                 min-height: 140px;
                 resize: vertical;             /* Només es pot ampliar en vertical */
             }
-
-            /* ----- FOCUS: borda groga, resplandor i petita pujada ----- */
-            input:focus,
-            select:focus,
-            textarea:focus {
-                outline: 3px solid transparent;   /* Es manté visible en mode d'alt contrast */
-                outline-offset: 2px;
-                border-color: var(--groc);
-                background-color: #111111;
-                box-shadow: 0 0 0 4px rgba(255, 238, 0, 0.25);
-                transform: translateY(-2px);
-            }
-
             /* ----- :VALID i :INVALID -----
                Truc sense JavaScript: :not(:placeholder-shown) només es compleix quan
                l'usuari ja ha escrit alguna cosa. Así els camps NO surten en vermell
                abans de començar a escriure. */
-
             /* Camp correcte: borda verda */
             input:not(:placeholder-shown):valid,
             textarea:not(:placeholder-shown):valid,
             select:valid {
                 border-color: var(--color-valid);
             }
-
             /* Camp incorrecte: borda vermella i fons lleugerament vermellós */
             input:not(:placeholder-shown):invalid,
             textarea:not(:placeholder-shown):invalid {
                 border-color: var(--color-invalid);
                 background-color: rgba(255, 90, 77, 0.08);
             }
-
             /* El resplandor del focus també segueix el color de la validació */
             input:not(:placeholder-shown):valid:focus,
             textarea:not(:placeholder-shown):valid:focus,
             select:valid:focus {
                 box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.25);
             }
-
             input:not(:placeholder-shown):invalid:focus,
             textarea:not(:placeholder-shown):invalid:focus {
                 box-shadow: 0 0 0 4px rgba(255, 90, 77, 0.25);
             }
-
             /* ----- MISSATGE D'ERROR: amagat, i només es mostra si el camp és invàlid -----
                El "~" selecciona el <span> que va després del control dins del mateix .camp. */
             .camp__error {
@@ -2178,14 +1937,12 @@ footer {
                 font-size: 1.05rem;
                 line-height: 1.3;
             }
-
             input:not(:placeholder-shown):invalid ~ .camp__error,
             textarea:not(:placeholder-shown):invalid ~ .camp__error {
                 display: block;
                 animation: error-entra 0.3s ease;
             }
         }
-
         /* ----- BOTÓ D'ENVIAR ----- */
         .boto {
             width: 100%;                  /* Ample complet en mòbil */
@@ -2194,25 +1951,21 @@ footer {
                         border-color 0.2s ease,
                         transform 0.2s ease,
                         opacity 0.3s ease;
-        }
-
-        .boto:hover {
+            &:hover {
             transform: translateY(-2px);
         }
-
+        }
         /* Mentre quedi algun camp invàlid, el botó es veu atenuat (només és una pista visual;
            el navegador igualment no deixa enviar fins que tot sigui correcte) */
         &:has(:invalid) .boto {
             opacity: 0.7;
         }
-
         @media (min-width: 600px) {
             .boto {
                 width: auto;              /* A partir de tauleta, el botó s'ajusta al text */
             }
         }
     }
-
     /* ----- MENYS MOVIMENT (accessibilitat) ----- */
     @media (prefers-reduced-motion: reduce) {
         .camp label,
@@ -2223,7 +1976,6 @@ footer {
         .dada a {
             transition: none;
         }
-
         .camp input:focus,
         .camp select:focus,
         .camp textarea:focus,
@@ -2231,17 +1983,14 @@ footer {
         .formulari .boto:hover {
             transform: none;
         }
-
         .camp__error {
             animation: none !important;
         }
     }
 }
-
 /* ==========================================================
    CONTROLS D'EFECTES (checkbox + :checked)
    ========================================================== */
-
 /* Barra amb els dos interruptors */
 .efectes {
     display: flex;
@@ -2251,15 +2000,23 @@ footer {
     padding: 10px 32px;
     background-color: var(--gris-fosc);
     border-bottom: 1px solid var(--gris-clar);
-
     /* Els checkbox estan amagats però continuen sent accessibles amb teclat */
     .efectes__input {
         position: absolute;
         width: 1px;
         height: 1px;
         opacity: 0;
+        /* Interruptor activat (checkbox marcat): fons groc */
+        &:checked + .efectes__interruptor {
+            background-color: var(--groc);
+            color: var(--negre);
+        }
+        /* Contorn blanc quan s'arriba amb el teclat */
+        &:focus-visible + .efectes__interruptor {
+            outline: 3px solid var(--blanc);
+            outline-offset: 3px;
+        }
     }
-
     /* El label és el botó visible */
     .efectes__interruptor {
         padding: 8px 18px;
@@ -2269,24 +2026,10 @@ footer {
         border-radius: 999px;
         cursor: pointer;
         transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-
         &:hover {
             transform: scale(1.05);
         }
     }
-
-    /* Interruptor activat (checkbox marcat): fons groc */
-    .efectes__input:checked + .efectes__interruptor {
-        background-color: var(--groc);
-        color: var(--negre);
-    }
-
-    /* Contorn blanc quan s'arriba amb el teclat */
-    .efectes__input:focus-visible + .efectes__interruptor {
-        outline: 3px solid var(--blanc);
-        outline-offset: 3px;
-    }
-
     /* ----------------------------------------------------------
        EFECTE 1: PAUSAR LES ANIMACIONS (animation-play-state)
        Si el checkbox està marcat, totes les animacions de la
@@ -2299,7 +2042,6 @@ footer {
     body:has(#pausa-animacions:checked) *::after {
         animation-play-state: paused;
     }
-
     /* ----------------------------------------------------------
        EFECTE 2: MODE NEÓ
        Si el checkbox està marcat, els títols s'il·luminen amb un
@@ -2310,7 +2052,6 @@ footer {
         animation: neo 2.4s ease-in-out infinite alternate;
     }
 }
-
 /* ==========================================================
    MENYS MOVIMENT: regla global (accessibilitat)
    Cobreix TOTES les animacions i transicions de la web
@@ -2327,20 +2068,14 @@ footer {
         scroll-behavior: auto !important;
     }
 }
-
 /* ==========================================================
    AJUSTOS PER A MÒBIL I TÀCTIL
    Bloc afegit al final perquè sobreescrigui regles anteriors
    sense tocar l'escriptori.
    ========================================================== */
-
 /* Evita que elements decoratius (els <audio> invisibles de les
    portades, ombres...) facin créixer la pàgina cap a la dreta.
    "clip" no crea scroll intern, a diferència de "hidden". */
-.musica {
-    overflow-x: clip;
-}
-
 /* --- Dispositius tàctils: àrees de toc de 44px mínim --- */
 @media (pointer: coarse) {
     .targeta__enllac,
@@ -2352,90 +2087,79 @@ footer {
         padding: 12px 4px;
         min-height: 44px;
     }
-
     /* Punts del carrusel: el cercle visible es manté a 18px,
        però la zona de toc creix amb un pseudoelement invisible */
-    .carrusel__punts label {
-        position: relative;
-    }
-
-    .carrusel__punts label::after {
-        content: "";
-        position: absolute;
-        inset: -13px;
+    .carrusel__punts {
+        label {
+            position: relative;
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -13px;
+            }
+        }
     }
 }
-
 /* --- Pantalles petites (mòbil) --- */
 @media (max-width: 767px) {
-
     /* Títol gran de la discografia: que càpiga sense tallar-se */
     .musica h1 {
         font-size: clamp(2.5rem, 16vw, 90px);
     }
-
     /* Fitxa de cada àlbum: portada a l'esquerra, textos a la dreta,
        però deixant que els botons Info/Tracklist baixin de línia */
     .album article {
         max-height: none;
         gap: 0 16px;
         padding: 12px 0;
-    }
+        img {
+            height: auto;
+            width: 30vw;
+            max-width: 140px;
+            aspect-ratio: 1;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        > div {
+            min-width: 0;
+        }    
+        .tabs {
+            height: auto;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 4px 18px;
+            padding: 0 8px 0 0;
+            h2 {
+                flex: 1 1 100%;
+                font-size: clamp(1.6rem, 8vw, 2.4rem);
+            }
+            label {
+                font-size: 1.3rem;
+                padding: 10px 2px;
+            }
+        }
+        /* Contingut desplegat: en una sola columna */
+        &:has(input[value="info"]:checked) .info {
+            flex-direction: column;
+            align-items: stretch;
+            height: auto;
+            .summary, .members {
+                width: 100%;
+                height: auto;
+                font-size: 1.1rem;
+            }
+        }
 
-    .album article img {
-        height: auto;
-        width: 30vw;
-        max-width: 140px;
-        aspect-ratio: 1;
-        object-fit: cover;
-        flex-shrink: 0;
-    }
+        &:has(input[value="tracks"]:checked) .tracks {
+            height: auto;
+            padding: 8px 8px 16px 0;
+            font-size: 1.1rem;
+            ol {
+                flex-direction: column;
+                height: auto;
+                gap: 8px;
+            }
+        }
 
-    .album article > div {
-        min-width: 0;
-    }
-
-    .album article .tabs {
-        height: auto;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 4px 18px;
-        padding: 0 8px 0 0;
-    }
-
-    .album article .tabs h2 {
-        flex: 1 1 100%;
-        font-size: clamp(1.6rem, 8vw, 2.4rem);
-    }
-
-    .album article .tabs label {
-        font-size: 1.3rem;
-        padding: 10px 2px;
-    }
-
-    /* Contingut desplegat: en una sola columna */
-    .album article:has(input[value="info"]:checked) .info {
-        flex-direction: column;
-        align-items: stretch;
-        height: auto;
-    }
-
-    .album article:has(input[value="info"]:checked) .info .summary,
-    .album article:has(input[value="info"]:checked) .info .members {
-        width: 100%;
-        height: auto;
-        font-size: 1.1rem;
-    }
-
-    .album article:has(input[value="tracks"]:checked) .tracks {
-        height: auto;
-        padding: 8px 8px 16px 0;
-        font-size: 1.1rem;
-    }
-
-    .album article:has(input[value="tracks"]:checked) .tracks ol {
-        flex-direction: column;
-        height: auto;
-        gap: 8px;
     }
 }
