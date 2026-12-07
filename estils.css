@@ -1714,36 +1714,67 @@ footer {
         margin-bottom: 32px;
         color: var(--groc);
         font-size: clamp(2.2rem, 6vw, 3.5rem);
+        text-align: center;
     }
 
     /* La llista: treu els números per defecte i dibuixa la línia vertical */
     .cronologia {
         list-style: none;
         max-width: 960px;
-        padding-left: 28px;                       /* Espai per a la línia i els punts */
-        border-left: 4px solid var(--groc);       /* LÍNIA VERTICAL de la cronologia */
+        padding: 0;
+        margin: 0 auto;
+        position: relative;
 
-        /* Cada fet: imatge a dalt i text a sota (totes les pantalles) */
+        /* Línia vertical al centre de la cronologia */
+        &::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--groc);
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        /* Cada fet: imatge i text una al costat de l'altra (desktop) */
         .cronologia__fet {
-            position: relative;                       /* Perquè el punt es posicioni respecte d'aquest element */
+            position: relative;
             display: flex;
-            flex-direction: column;                   /* Imatge i text sempre apilats */
-            gap: 16px;
+            gap: 28px;
             margin-bottom: 48px;
+            align-items: center;
+            z-index: 1;
 
             &:last-child {
                 margin-bottom: 0;
             }
 
-            /* Imatge de cada fet: escala segons l'amplada de la pantalla */
+            /* Punt groc al centre de la línia */
+            &::before {
+                content: "";
+                position: absolute;
+                left: 50%;
+                top: 0;               /* Alinat al primer de cada fila */
+                width: 20px;
+                height: 20px;
+                background-color: var(--groc);
+                border: 4px solid var(--negre);
+                border-radius: 50%;
+                transform: translateX(-50%);
+                z-index: 2;
+            }
+
+            /* Imatge de cada fet */
             .cronologia__imatge {
                 display: block;
-                width: clamp(280px, 85vw, 900px);
+                width: clamp(200px, 35%, 350px);
                 height: auto;
                 flex-shrink: 0;
                 aspect-ratio: 4 / 3;
                 object-fit: cover;
-                background-color: var(--gris-fosc);   /* Color de reserva si falta la imatge */
+                background-color: var(--gris-fosc);
                 border: 3px solid var(--groc);
                 border-radius: 10px;
                 transition: transform 0.4s ease, filter 0.4s ease;
@@ -1755,44 +1786,91 @@ footer {
                 filter: brightness(1.15);
             }
 
-            /* Punt groc sobre la línia (element decoratiu creat amb ::before) */
-            &::before {
-                content: "";
-                position: absolute;
-                left: -43px;                              /* Surt cap a l'esquerra, damunt la línia */
-                top: 6px;
-                width: 20px;
-                height: 20px;
-                background-color: var(--groc);
-                border: 4px solid var(--negre);
-                border-radius: 50%;
+            .cronologia__text {
+                flex: 1 1 auto;
+                max-width: 62ch;
             }
 
+            /* La data (<time>) de cada fet */
+            .cronologia__text time {
+                display: block;
+                margin-bottom: 4px;
+                color: var(--groc-taronja);
+                font-size: 1.2rem;
+            }
+
+            .cronologia__text h3 {
+                margin-bottom: 8px;
+                font-size: 1.8rem;
+            }
+
+            .cronologia__text p {
+                font-size: 1.15rem;
+                line-height: 1.5;
+            }
+        }
+
+        /* Mòbils: apilats, línia i punts centrats a la barra */
+        @media (max-width: 767px) {
+            &::before {
+                left: 28px;
+                width: 4px;
+                top: 0;
+                bottom: 0;
+                transform: none;
+            }
+
+            .cronologia__fet {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cronologia__fet::before {
+                left: 16px;           /* Centrat sobre la barra (barra center=30px, dot total=28px, center=16+14=30px) */
+                top: 50%;             /* Centrat verticalment amb la imatge */
+                transform: translate(-50%, -50%);
+            }
+
+            .cronologia__imatge,
             .cronologia__text {
-                /* La data (<time>) de cada fet */
-                time {
-                    display: block;
-                    margin-bottom: 4px;
-                    color: var(--groc-taronja);
-                    font-size: 1.2rem;
-                }
+                margin-left: 64px;    /* Contingut a la dret de la barra + punt */
+            }
 
-                h3 {
-                    margin-bottom: 8px;
-                    font-size: 1.8rem;
-                }
+            .cronologia__imatge {
+                width: 100%;
+                max-width: none;
+            }
+        }
 
-                p {
-                    max-width: 62ch;
-                    font-size: 1.15rem;
-                    line-height: 1.5;
-                }
+        /* Escriptori: una a l'esquerra, una a la dreta */
+        @media (min-width: 768px) {
+            .cronologia__fet {
+                gap: 140px;
+            }
+
+            .cronologia__fet:nth-child(odd) {
+                flex-direction: row;
+            }
+
+            .cronologia__fet:nth-child(odd) .cronologia__imatge {
+                margin-left: 60px;   /* Imatge propera a la barra central */
+            }
+
+            .cronologia__fet:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+
+            .cronologia__fet:nth-child(even) .cronologia__imatge {
+                margin-right: 60px;  /* Imatge propera a la barra central */
+            }
+            .cronologia__fet:nth-child(even) .cronologia__text {
+                text-align: right;
             }
         }
     }
 }
 
-/* ----------------------------------------------------------
+/* ==========================================================
    DISCOS AMB TEXT REVELAT (.discs i .disc)
    Per defecte (mòbil i tauleta tàctil): la caràtula i, a sota,
    el text sempre visible. Així no depèn del "hover".
@@ -1817,7 +1895,7 @@ footer {
     }
 
     /* Graella: 1 columna en mòbil.
-       minmax(0, 1fr) evita que el text ampliï la columna i trenqui la pàgina */
+       Flex wrap per assegurar que el text no trinqui la pàgina */
     .discs__graella {
         display: flex;
         flex-wrap: wrap;
