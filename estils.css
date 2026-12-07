@@ -2208,3 +2208,106 @@ body:has(#mode-neo:checked) h2 {
         scroll-behavior: auto !important;
     }
 }
+
+/* ==========================================================
+   AJUSTOS PER A MÒBIL I TÀCTIL
+   Bloc afegit al final perquè sobreescrigui regles anteriors
+   sense tocar l'escriptori.
+   ========================================================== */
+
+/* Evita que elements decoratius (els <audio> invisibles de les
+   portades, ombres...) facin créixer la pàgina cap a la dreta.
+   "clip" no crea scroll intern, a diferència de "hidden". */
+.musica {
+    overflow-x: clip;
+}
+
+/* --- Dispositius tàctils: àrees de toc de 44px mínim --- */
+@media (pointer: coarse) {
+    .targeta__enllac,
+    .acces__enllac,
+    .musica .albums a,
+    .contacte a[href^="tel:"],
+    .contacte a[href^="mailto:"] {
+        display: inline-block;
+        padding: 12px 4px;
+        min-height: 44px;
+    }
+
+    /* Punts del carrusel: el cercle visible es manté a 18px,
+       però la zona de toc creix amb un pseudoelement invisible */
+    .carrusel__punts label {
+        position: relative;
+    }
+    .carrusel__punts label::after {
+        content: "";
+        position: absolute;
+        inset: -13px;
+    }
+}
+
+/* --- Pantalles petites (mòbil) --- */
+@media (max-width: 767px) {
+
+    /* Títol gran de la discografia: que càpiga sense tallar-se */
+    .musica h1 {
+        font-size: clamp(2.5rem, 16vw, 90px);
+    }
+
+    /* Fitxa de cada àlbum: portada a l'esquerra, textos a la dreta,
+       però deixant que els botons Info/Tracklist baixin de línia */
+    .album article {
+        max-height: none;
+        gap: 0 16px;
+        padding: 12px 0;
+    }
+    .album article img {
+        height: auto;
+        width: 30vw;
+        max-width: 140px;
+        aspect-ratio: 1;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+    .album article > div {
+        min-width: 0;
+    }
+    .album article .tabs {
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 4px 18px;
+        padding: 0 8px 0 0;
+    }
+    .album article .tabs h2 {
+        flex: 1 1 100%;
+        font-size: clamp(1.6rem, 8vw, 2.4rem);
+    }
+    .album article .tabs label {
+        font-size: 1.3rem;
+        padding: 10px 2px;
+    }
+
+    /* Contingut desplegat: en una sola columna */
+    .album article:has(input[value="info"]:checked) .info {
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+    }
+    .album article:has(input[value="info"]:checked) .info .summary,
+    .album article:has(input[value="info"]:checked) .info .members {
+        width: 100%;
+        height: auto;
+        font-size: 1.1rem;
+    }
+    .album article:has(input[value="tracks"]:checked) .tracks {
+        height: auto;
+        padding: 8px 8px 16px 0;
+        font-size: 1.1rem;
+    }
+    .album article:has(input[value="tracks"]:checked) .tracks ol {
+        flex-direction: column;
+        height: auto;
+        gap: 8px;
+    }
+}
