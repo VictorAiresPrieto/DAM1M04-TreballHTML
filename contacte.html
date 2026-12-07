@@ -53,10 +53,20 @@
             </div>
         </header>
 
-        <!-- Contingut principal de la pàgina (pendent de fer) -->
-        <main>
+        <!-- ===== CONTROLS D'EFECTES (globals de la web) =====
+         Cada checkbox està amagat i el seu <label> fa d'interruptor.
+         El CSS llegeix si estan marcats (:checked) per activar o desactivar efectes.
+         Els checkbox han d'anar abans dels labels perquè el selector "+" funcioni. -->
+        <div class="efectes">
+            <input type="checkbox" id="pausa-animacions" class="efectes__input">
+            <label for="pausa-animacions" class="efectes__interruptor">Pausar animacions</label>
 
-                    <main>
+            <input type="checkbox" id="mode-neo" class="efectes__input">
+            <label for="mode-neo" class="efectes__interruptor">Mode neó</label>
+        </div>
+
+        <!-- Contingut principal de la pàgina -->
+        <main>
 
             <!-- ===== CAPÇALERA DE LA PÀGINA: títol i introducció =====
                  Reutilitza la classe .pagina-cap que ja està al CSS de la pàgina d'Història.
@@ -218,8 +228,6 @@
 
                 </div>
             </section>
-
-        </main>
 
         </main>
 

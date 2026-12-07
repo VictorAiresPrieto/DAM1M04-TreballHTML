@@ -52,10 +52,10 @@
                 </nav>
             </div>
         </header>
-                        <!-- ===== CONTROLS D'EFECTES =====
-             Cada checkbox està amagat i el seu <label> fa de interruptor.
-             El CSS llegeix si estan marcats (:checked) per activar o desactivar efectes.
-             Els checkbox han d'anar abans dels labels perquè el selector "+" funcioni. -->
+        <!-- ===== CONTROLS D'EFECTES (globals de la web) =====
+         Cada checkbox està amagat i el seu <label> fa d'interruptor.
+         El CSS llegeix si estan marcats (:checked) per activar o desactivar efectes.
+         Els checkbox han d'anar abans dels labels perquè el selector "+" funcioni. -->
         <div class="efectes">
             <input type="checkbox" id="pausa-animacions" class="efectes__input">
             <label for="pausa-animacions" class="efectes__interruptor">Pausar animacions</label>
@@ -64,27 +64,22 @@
             <label for="mode-neo" class="efectes__interruptor">Mode neó</label>
         </div>
         <main class="concerts">
-
             <header class="concerts__titol">
                 <h1>Gira de Metallica</h1>
                 <p>Consulta les dates, els recintes i les entrades disponibles.</p>
             </header>
-
             <!-- Controls del filtre (radios amagats + labels com a botons) -->
             <input type="radio" name="filtre" id="f-tots" checked>
             <input type="radio" name="filtre" id="f-proxims">
             <input type="radio" name="filtre" id="f-disponibles">
             <input type="radio" name="filtre" id="f-esgotats">
-
             <nav class="filtres" aria-label="Filtres de concerts">
                 <label for="f-tots">Tots</label>
                 <label for="f-proxims">Pròxims</label>
                 <label for="f-disponibles">Disponibles</label>
                 <label for="f-esgotats">Esgotats</label>
             </nav>
-
             <section class="llista">
-
                 <article class="card proxim">
                     <time class="data" datetime="2027-03-20">
                         <span class="dia">20</span>
@@ -100,7 +95,6 @@
                         <a class="btn" href="#">Més informació</a>
                     </div>
                 </article>
-
                 <article class="card proxim esgotat">
                     <time class="data" datetime="2027-04-02">
                         <span class="dia">02</span>
@@ -132,7 +126,6 @@
                         <a class="btn" href="#">Més informació</a>
                     </div>
                 </article>
-
                 <article class="card proxim esgotat">
                     <time class="data" datetime="2027-05-08">
                         <span class="dia">08</span>
@@ -148,7 +141,6 @@
                         <a class="btn" href="#">Llista d'espera</a>
                     </div>
                 </article>
-
                 <article class="card proxim">
                     <time class="data" datetime="2027-05-22">
                         <span class="dia">22</span>
@@ -164,7 +156,6 @@
                         <a class="btn" href="#">Més informació</a>
                     </div>
                 </article>
-
                 <article class="card proxim esgotat">
                     <time class="data" datetime="2027-06-05">
                         <span class="dia">05</span>
@@ -180,7 +171,6 @@
                         <a class="btn" href="#">Llista d'espera</a>
                     </div>
                 </article>
-
                 <article class="card proxim">
                     <time class="data" datetime="2027-06-19">
                         <span class="dia">19</span>
@@ -196,7 +186,6 @@
                         <a class="btn" href="#">Més informació</a>
                     </div>
                 </article>
-
                 <article class="card proxim">
                     <time class="data" datetime="2027-07-03">
                         <span class="dia">03</span>
@@ -212,7 +201,6 @@
                         <a class="btn" href="#">Més informació</a>
                     </div>
                 </article>
-
                 <article class="card proxim esgotat">
                     <time class="data" datetime="2027-07-17">
                         <span class="dia">17</span>
@@ -228,7 +216,6 @@
                         <a class="btn" href="#">Llista d'espera</a>
                     </div>
                 </article>
-
                 <article class="card proxim">
                     <time class="data" datetime="2027-07-31">
                         <span class="dia">31</span>
@@ -244,7 +231,6 @@
                         <a class="btn" href="#">Més informació</a>
                     </div>
                 </article>
-
                 <article class="card proxim">
                     <time class="data" datetime="2027-08-14">
                         <span class="dia">14</span>
@@ -260,7 +246,6 @@
                         <a class="btn" href="#">Més informació</a>
                     </div>
                 </article>
-
                 <article class="card proxim esgotat">
                     <time class="data" datetime="2027-08-28">
                         <span class="dia">28</span>
@@ -276,7 +261,6 @@
                         <a class="btn" href="#">Llista d'espera</a>
                     </div>
                 </article>
-
                 <article class="card passat">
                     <time class="data" datetime="2026-10-24">
                         <span class="dia">24</span>
@@ -291,7 +275,6 @@
                         <a class="btn" href="#">Veure resum</a>
                     </div>
                 </article>
-
                 <article class="card passat">
                     <time class="data" datetime="2026-10-10">
                         <span class="dia">10</span>
@@ -306,7 +289,6 @@
                         <a class="btn" href="#">Veure resum</a>
                     </div>
                 </article>
-
             </section>
         </main>
         <footer>
