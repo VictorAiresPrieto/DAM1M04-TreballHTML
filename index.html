@@ -14,28 +14,23 @@
         <link rel="stylesheet" href="estils.css">
     </head>
     <body>
-
         <!-- ===== BARRA DE PROGRÉS DEL SCROLL (animació lligada al desplaçament) =====
              Barra groga fixa a dalt de tot que creix d'esquerra a dreta a mesura que
              es fa scroll. És decorativa: aria-hidden la amaga als lectors de pantalla.
              L'animació es defineix al CSS amb animation-timeline: scroll(). -->
         <div class="progres" aria-hidden="true"></div>
-
         <!-- ===== HEADER: franja superior amb logotip i menú ===== -->
         <header class="capcalera">
             <!-- .contenidor centra i limita l'amplada; .capcalera__barra col·loca els elements en fila -->
             <div class="contenidor capcalera__barra">
-
                 <!-- Logotip + nom del grup. Fer clic porta a l'inici -->
                 <a class="marca" href="index.html">
                     <img src="assets/imatges/logos/logo-metallica-simple.jpg" alt="Logotip de Metallica">
                     <span>Metallica</span>
                 </a>
-
                 <!-- Checkbox ocult: guarda si el menú mòbil està obert o tancat (sense JavaScript).
                      L'id ha de coincidir amb el "for" del label. -->
                 <input type="checkbox" id="menu-toggle" class="menu-toggle">
-
                 <!-- Botó hamburguesa: en clicar-lo marca/desmarca el checkbox de dalt.
                      Les 3 <span> són les 3 ratlles. Només es veu en mòbil. -->
                 <label for="menu-toggle" class="menu-boto" aria-label="Obrir o tancar el menú">
@@ -43,7 +38,6 @@
                     <span></span>
                     <span></span>
                 </label>
-
                 <!-- Menú de navegació amb els enllaços a les 5 pàgines.
                      IMPORTANT: ha d'anar DESPRÉS del checkbox perquè el CSS (~) funcioni. -->
                 <nav class="menu" aria-label="Navegació principal">
@@ -58,7 +52,6 @@
                 </nav>
             </div>
         </header>
-
         <!-- ===== CONTROLS D'EFECTES (globals de la web) =====
              Cada checkbox està amagat i el seu <label> fa d'interruptor.
              El CSS llegeix si estan marcats (:checked) per activar o desactivar efectes.
@@ -70,28 +63,23 @@
             <input type="checkbox" id="mode-neo" class="efectes__input">
             <label for="mode-neo" class="efectes__interruptor">Mode neó</label>
         </div>
-
         <main>
-
             <!-- ===== HERO: fotografia del grup + eslògan + botó destacat =====
                  La fotografia és una <img> que ocupa tot el fons de la secció.
                  Dins del hero hi ha: l'interruptor d'animació, la foto, el llamp SVG
                  animat i el text. L'ORDRE IMPORTA: el checkbox ha d'anar abans de la foto
                  i del SVG perquè el CSS (~) els pugui controlar. -->
             <section class="hero">
-
                 <!-- INTERRUPTOR DEL HERO (sense JavaScript).
                      Marcat (checked) = animació activada. Desmarcat = desactivada.
                      El label fa de botó i el seu text canvia amb CSS (activada/desactivada). -->
                 <input type="checkbox" id="hero-animacio" class="hero__check" checked>
                 <label for="hero-animacio" class="hero__interruptor">Animació</label>
-
                 <!-- Fotografia del grup. Cal posar la imatge a assets/imatges/metallica-hero.jpg.
                      Té una animació lenta de zoom (veure CSS). -->
                 <img class="hero__imatge"
                      src="assets/imatges/metallica-hero.jpg"
                      alt="Els quatre membres de Metallica a l'escenari">
-
                 <!-- ANIMACIÓ VECTORIAL SVG: un llamp que es dibuixa i s'omple.
                      pathLength="100" normalitza la longitud del traçat a 100 unitats,
                      així el CSS pot animar el traçat (stroke-dashoffset) amb números fàcils.
@@ -99,7 +87,6 @@
                 <svg class="hero__llamp" viewBox="0 0 120 160" aria-hidden="true" focusable="false">
                     <path pathLength="100" d="M70 4 L22 92 H52 L38 156 L98 56 H66 L86 4 Z"/>
                 </svg>
-
                 <!-- Text del hero, damunt de la fotografia -->
                 <div class="contenidor hero__contingut">
                     <!-- Només hi ha un <h1> per pàgina -->
@@ -109,12 +96,10 @@
                     <a class="boto boto--principal" href="musica.html">Escolta 72 Seasons</a>
                 </div>
             </section>
-
             <!-- ===== PROMO: darrer àlbum =====
                  La caràtula té una animació d'entrada lligada al scroll (veure CSS). -->
             <section class="promo">
                 <div class="contenidor promo__graella">
-
                     <!-- Caràtula de l'àlbum -->
                     <img class="promo__caratula"
                          src="assets/imatges/logos/logo-metallica-detallat.jpg"
@@ -131,22 +116,18 @@
                     </div>
                 </div>
             </section>
-
             <!-- ===== NOVETATS: tres targetes amb les notícies principals ===== -->
             <section class="novetats">
                 <div class="contenidor">
                     <h2>Novetats</h2>
-
                     <!-- Graella: 1 columna en mòbil, 3 en escriptori -->
                     <div class="novetats__graella">
-
                         <!-- Cada novetat és un <article> independent -->
                         <article class="targeta">
                             <span class="targeta__categoria">Àlbum</span>
                             <h3>72 Seasons</h3>
                             <p>Ja pots escoltar el darrer treball de la banda, amb dotze temes nous.</p>
                         </article>
-
                         <article class="targeta">
                             <span class="targeta__categoria">Gira</span>
                             <h3>M72 World Tour</h3>
@@ -154,17 +135,14 @@
                             <!-- Enllaç cap a la pàgina de concerts -->
                             <a class="targeta__enllac" href="concerts.html">Veure concerts</a>
                         </article>
-
                         <article class="targeta">
                             <span class="targeta__categoria">Single</span>
                             <h3>Lux Æterna</h3>
                             <p>El primer avanç de 72 Seasons, ideal per començar a escoltar l'àlbum.</p>
                         </article>
-
                     </div>
                 </div>
             </section>
-
             <!-- ===== EXPLORA LA WEB: una targeta per cada pàgina =====
                  Cada targeta resumeix una de les altres pàgines i porta cap a ella.
                  Tota la targeta és clicable (el CSS estén l'enllaç amb ::after). -->
@@ -185,7 +163,6 @@
                             </p>
                             <a class="acces__enllac" href="historia.html">Veure la història</a>
                         </article>
-
                         <!-- Targeta cap a MÚSICA -->
                         <article class="acces">
                             <span class="targeta__categoria">Música</span>
@@ -196,7 +173,6 @@
                             </p>
                             <a class="acces__enllac" href="musica.html">Escoltar la música</a>
                         </article>
-
                         <!-- Targeta cap a CONCERTS -->
                         <article class="acces">
                             <span class="targeta__categoria">Concerts</span>
@@ -207,7 +183,6 @@
                             </p>
                             <a class="acces__enllac" href="concerts.html">Veure els concerts</a>
                         </article>
-
                         <!-- Targeta cap a CONTACTE -->
                         <article class="acces">
                             <span class="targeta__categoria">Contacte</span>
@@ -218,13 +193,10 @@
                             </p>
                             <a class="acces__enllac" href="contacte.html">Anar al contacte</a>
                         </article>
-
                     </div>
                 </div>
             </section>
-
         </main>
-
         <footer>
             <div class="links">
                 <a href="https://www.youtube.com/user/MetallicaTV" target="_blank" rel="noreferrer">
