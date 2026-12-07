@@ -325,22 +325,23 @@ button {
     }
 
     /* --- Menú en MÒBIL (per defecte està tancat) ---
-       Truc d'animació: grid-template-rows passa de 0fr (alçada 0)
-       a 1fr (alçada completa). Així es pot animar l'obertura
-       sense saber l'alçada exacta del menú. */
+       Truc d'animació: max-height passa de 0 a un valor gran
+       perquè es pugui animar l'obertura sense saber l'alçada exacta. */
     .menu {
         flex-basis: 100%;          /* Ocupa tota l'amplada i queda sota el logo i el botó */
-        display: grid;
-        grid-template-rows: 0fr;   /* Alçada 0 = tancat */
+        display: flex;
+        flex-direction: column;
+        max-height: 0;             /* Alçada 0 = tancat */
+        overflow: hidden;
         opacity: 0;                /* Invisible */
         visibility: hidden;        /* Els enllaços no es poden clicar ni tabular quan està tancat */
         /* El 0.35s del final de visibility espera que acabi l'animació abans d'amagar-lo */
-        transition: grid-template-rows 0.35s ease,
+        transition: max-height 0.35s ease,
                     opacity 0.35s ease,
                     visibility 0s linear 0.35s;
 
         /* La llista dels enllaços. Cal min-height:0 i overflow:hidden perquè
-           el truc de grid-template-rows pugui reduir-la fins a 0. */
+           el truc de max-height pugui reduir-la fins a 0. */
         ul {
             min-height: 0;
             overflow: hidden;
@@ -382,11 +383,11 @@ button {
 
     /* Quan el checkbox està marcat, el menú germà ("~") s'obre */
     .menu-toggle:checked ~ .menu {
-        grid-template-rows: 1fr;   /* Alçada completa = obert */
+        max-height: 1000px;        /* Alçada completa = obert */
         opacity: 1;
         visibility: visible;
         /* Aquí visibility canvia a l'instant perquè es vegi mentre s'obre */
-        transition: grid-template-rows 0.35s ease,
+        transition: max-height 0.35s ease,
                     opacity 0.35s ease,
                     visibility 0s;
     }
@@ -404,7 +405,7 @@ button {
         .menu,
         .menu-toggle:checked ~ .menu {
             flex-basis: auto;          /* Ja no ocupa tota la fila: queda a la dreta */
-            grid-template-rows: 1fr;
+            max-height: none;
             opacity: 1;
             visibility: visible;
             transition: none;          /* Sense animació d'obertura */
@@ -693,7 +694,8 @@ button {
 
     /* Graella: en mòbil, caràtula a dalt i text a sota */
     .promo__graella {
-        display: grid;
+        display: flex;
+        flex-wrap: wrap;
         gap: 32px;
         align-items: center;
     }
@@ -703,6 +705,7 @@ button {
         width: 100%;
         max-width: 440px;
         border-radius: 6px;
+        flex: 1 1 100%;
     }
 
     h2 {
@@ -721,8 +724,15 @@ button {
     /* Escriptori: caràtula a l'esquerra i text a la dreta */
     @media (min-width: 768px) {
         .promo__graella {
-            grid-template-columns: 1fr 1.2fr;
             gap: 56px;
+        }
+
+        .promo__caratula {
+            flex: 1 1 45%;
+        }
+
+        .promo__text {
+            flex: 1 1 55%;
         }
     }
 }
@@ -741,14 +751,15 @@ button {
 
     /* Graella: 1 columna en mòbil */
     .novetats__graella {
-        display: grid;
+        display: flex;
+        flex-wrap: wrap;
         gap: 20px;
     }
 
     /* Escriptori: 3 columnes iguals */
     @media (min-width: 768px) {
-        .novetats__graella {
-            grid-template-columns: repeat(3, 1fr);
+        .novetats__graella .targeta {
+            flex: 1 1 calc(33.333% - 13.333px);
         }
     }
 
@@ -817,22 +828,22 @@ button {
     /* Graella: 1 columna en mòbil.
        minmax(0, 1fr) evita que el contingut ampliï la columna. */
     .acces__graella {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
+        display: flex;
+        flex-wrap: wrap;
         gap: 20px;
     }
 
     /* Tauleta: 2 columnes */
     @media (min-width: 600px) {
-        .acces__graella {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .acces__graella .acces {
+            flex: 1 1 calc(50% - 10px);
         }
     }
 
     /* Escriptori: 4 columnes */
     @media (min-width: 1100px) {
-        .acces__graella {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+        .acces__graella .acces {
+            flex: 1 1 calc(25% - 15px);
         }
     }
 
@@ -1715,7 +1726,8 @@ footer {
         /* Cada fet: en mòbil, imatge a dalt i text a sota */
         .cronologia__fet {
             position: relative;                       /* Perquè el punt es posicioni respecte d'aquest element */
-            display: grid;
+            display: flex;
+            flex-wrap: wrap;
             gap: 16px;
             margin-bottom: 48px;
 
@@ -1725,9 +1737,16 @@ footer {
 
             /* Escriptori: imatge a l'esquerra (280px) i text a la dreta */
             @media (min-width: 768px) {
-                grid-template-columns: 280px 1fr;
                 gap: 28px;
                 align-items: start;
+
+                .cronologia__imatge {
+                    flex: 0 0 280px;
+                }
+
+                .cronologia__text {
+                    flex: 1 1 auto;
+                }
             }
 
             /* Imatge de cada fet */
@@ -1812,22 +1831,22 @@ footer {
     /* Graella: 1 columna en mòbil.
        minmax(0, 1fr) evita que el text ampliï la columna i trenqui la pàgina */
     .discs__graella {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
+        display: flex;
+        flex-wrap: wrap;
         gap: 24px;
     }
 
     /* Tauleta: 2 columnes */
     @media (min-width: 600px) {
-        .discs__graella {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .discs__graella .disc {
+            flex: 1 1 calc(50% - 12px);
         }
     }
 
     /* Escriptori: 3 columnes */
     @media (min-width: 992px) {
-        .discs__graella {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+        .discs__graella .disc {
+            flex: 1 1 calc(33.333% - 16px);
         }
     }
 
@@ -1940,16 +1959,23 @@ footer {
     /* Graella: 1 columna en mòbil i tauleta, 2 columnes en escriptori.
        minmax(0, 1fr) evita que el contingut (iframe, camps) ampliï la columna. */
     .contacte__graella {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
+        display: flex;
+        flex-wrap: wrap;
         gap: 40px;
     }
 
     @media (min-width: 992px) {
         .contacte__graella {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
             gap: 56px;
             align-items: start;
+        }
+
+        .contacte__info {
+            flex: 1 1 0;
+        }
+
+        .contacte__formulari {
+            flex: 1.1 1 0;
         }
     }
 
