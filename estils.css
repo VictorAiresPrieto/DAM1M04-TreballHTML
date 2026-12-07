@@ -2149,7 +2149,6 @@ footer {
                 font-size: 1.1rem;
             }
         }
-
         &:has(input[value="tracks"]:checked) .tracks {
             height: auto;
             padding: 8px 8px 16px 0;
@@ -2160,6 +2159,5 @@ footer {
                 gap: 8px;
             }
         }
-
     }
 }
