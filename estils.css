@@ -16,6 +16,10 @@
     --taronja:#ff7b00;
     --groc-clar: #fff78b;
     --taronja-vermell: #ff1100;
+    --vermell-clar: #ffb3b6;
+    --vermell: #d9363e;
+    --verd: #4fbf7a;
+    --verd-clar: #97ebb7;
 }
 
 /* ==========================================================
@@ -865,11 +869,13 @@ button {
     color: var(--groc-clar);
     h1 {
         color: var(--groc);
-        background: linear-gradient(to bottom, var(--gris-fosc), var(--negre) );
-        font-size: 70px;
+        font-size: 90px;
         text-decoration: underline;
         text-align: center;
         width: 100%;
+        padding-bottom: 10px;
+        text-shadow: 4px 4px 6px var(--groc-taronja);
+
     }
     h2 {
         color: var(--groc);
@@ -880,7 +886,7 @@ button {
         font-style: italic;
     }
     div > section {
-        max-width: calc(100% - 390px);
+        max-width: calc(100% - 380px);
     }
     @media (max-width: 1300px) {
         div > section {
@@ -895,28 +901,21 @@ button {
         width: 100%;
         justify-content: center;
         align-items: center;
-        margin: auto;
         margin-top: 0px;
-        gap: 10px;
-        padding: 20px;
 
         .albums {
             display: flex;
             flex-direction: column;
-            padding: 20px;
             min-width: 0;
             width: 380px;
-            background: linear-gradient(to top, var(--gris-fosc), var(--gris-clar));
-            border-radius: 50px;
+            height: 100%;
+            padding: 20px;
             ul {
                 padding: 0px  25px;
             }
             
             a {
                 color: inherit;
-            }
-            div {
-                
             }
 
             li:hover {
@@ -926,14 +925,16 @@ button {
         }
 
         .albums:hover {
-            box-shadow: 0 0 20px 5px var(--groc-clar);
+            text-shadow: 2px 2px 10px var(--groc-taronja);
         }
         @media (max-width: 1300px) {
             .albums {
-                width: auto;
-                
+                width: 100%;
+                border-radius: 0px;
+                background: linear-gradient(var(--negre), var(--gris-fosc));
                 h2 {
                     align-self: center;
+                    
                 }
 
                 ul {
@@ -947,23 +948,27 @@ button {
                     text-align: center;
                 }
             }
+            > section {
+                background: linear-gradient(var(--gris-fosc), var(--gris-clar))
+            }
         }
         .disc {
             display: flex;
             position: relative;
             padding: 10px;
-            background-color: var(--gris-fosc);
-            border-radius: 20px;
+            background: lin;
             width: 100%;
             .pack {
                 position: relative;
                 flex: 0 0 25%;
                 left: calc(var(--i) * -10%);
+                
                 img {
                     display: block;
                     width: 100%;
                     aspect-ratio: 1;
                     border-radius: 20px;
+                    box-shadow: 0px 0px 5px var(--groc-clar);
                 }
                 audio {
                     position: absolute;
@@ -1095,6 +1100,241 @@ button {
                 gap: 20px 80px;
             }
         }
+    }
+}
+/* =========================================================
+   PÀGINA DE CONCERTS
+   ========================================================= */
+.concerts {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem 3rem;
+    color: var(--groc);
+
+    .concerts__titol {
+        text-align: center;
+        padding: 3rem 1rem 1.5rem;
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            text-shadow: 4px 4px 6px var(--groc-taronja);
+        }
+        p {
+            margin: 0.5rem 0 0;
+            color: var(--groc-clar);
+        }
+    }
+
+    > input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .filtres {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin: 1rem 0 2rem;
+
+        label {
+            padding: 0.6rem 1.6rem;
+            border: 2px solid var(--groc-taronja);
+            border-radius: 999px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        label:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px var(--groc)
+        }
+        label:active {
+            transform: scale(0.95);
+        }
+    }
+
+    .llista {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .card {
+        --color: var(--verd);
+        --color-clar: var(--verd-clar);
+        --etiqueta: "DISPONIBLE";
+
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        flex: 1 1 300px;
+        max-width: 380px;
+        padding: 20px;
+        overflow: hidden;
+        border-radius: 14px;
+        background: linear-gradient(var(--color), var(--gris-fosc), var(--gris-fosc));
+        animation: apareix 0.5s ease both;
+
+        .dia, .mes {
+            color: var(--color-clar);
+            text-shadow: 3px 3px 5px var(--color);
+        }
+        .dia {
+            font-size: 3.5rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .mes {
+            font-size: 25px;
+        }
+        .data {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .info h2 {
+            font-size: 30px;
+        }
+        .recinte {
+            margin: 0.2rem 0 0.8rem;
+            color: var(--groc-clar);
+        }
+        .estat {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            color: var(--color-clar);
+        }
+        .estat::before {
+            content: "";
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 50%;
+            background: var(--color);
+        }
+
+        .botons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: auto;
+
+            .btn {
+                flex: 1 1 120px;
+                padding: 0.7rem 1rem;
+                border: 2px solid var(--groc-taronja);
+                border-radius: 8px;
+                color: var(--groc);
+                text-align: center;
+                text-decoration: none;
+                transition: background-color 0.3s, color 0.3s, transform 0.2s;
+            }
+            .btn:hover {
+                background: var(--groc-taronja);
+                color: var(--negre);
+                transform: translateY(-2px);
+            }
+            .btn:active {
+                transform: scale(0.96);
+            }
+            .btn:focus-visible {
+                outline: 3px solid var(--groc-clar);
+                outline-offset: 2px;
+            }
+            .btn-primari {
+                background: var(--groc-taronja);
+                color: var(--negre);
+                font-weight: bold;
+            }
+            .btn-primari:hover {
+                background: var(--groc-clar);
+                border-color: var(--groc-clar);
+            }
+            .btn-desactivat, .btn-desactivat:hover {
+                background: var(--vermell);
+                border-color: var(--vermell);
+                color: var(--blanc);
+                cursor: not-allowed;
+                transform: none;
+            }
+        }
+    }
+    .card::after {
+        content: var(--etiqueta);
+        position: absolute;
+        top: 22px;
+        right: -48px;
+        width: 190px;
+        padding: 0.3rem 0;
+        background: var(--color);
+        color: var(--blanc);
+        font-size: 0.85rem;
+        font-weight: bold;
+        letter-spacing: 0.15em;
+        text-align: center;
+        transform: rotate(40deg);
+        box-shadow: 0 2px 6px var(--color-clar);
+    }
+
+    .card.esgotat {
+        --color: var(--vermell);
+        --color-clar: var(--vermell-clar);
+        --etiqueta: "ESGOTAT";
+    }
+
+    .card.passat {
+        --color: var(--gris-clar);
+        --color-clar: var(--gris-clar);
+        --etiqueta: "PASSAT";
+
+        .dia, .mes {
+            color: var(--gris-fosc);
+        }
+    }
+    .card.passat::after {
+        background: var(--gris-fosc);
+    }
+}
+
+.concerts:has(#f-tots:checked) label[for="f-tots"],
+.concerts:has(#f-proxims:checked) label[for="f-proxims"],
+.concerts:has(#f-disponibles:checked) label[for="f-disponibles"],
+.concerts:has(#f-esgotats:checked) label[for="f-esgotats"] {
+    background: var(--groc-taronja);
+    color: var(--negre);
+    font-weight: bold;
+}
+
+.concerts:has(#f-tots:focus-visible) label[for="f-tots"],
+.concerts:has(#f-proxims:focus-visible) label[for="f-proxims"],
+.concerts:has(#f-disponibles:focus-visible) label[for="f-disponibles"],
+.concerts:has(#f-esgotats:focus-visible) label[for="f-esgotats"] {
+    outline: 3px solid var(--groc-clar);
+    outline-offset: 3px;
+}
+
+.concerts:has(#f-proxims:checked) .card:not(.proxim),
+.concerts:has(#f-disponibles:checked) .card:not(.proxim),
+.concerts:has(#f-disponibles:checked) .card.esgotat,
+.concerts:has(#f-esgotats:checked) .card:not(.esgotat) {
+    display: none;
+}
+
+@keyframes apareix {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 /* ==========================================================
