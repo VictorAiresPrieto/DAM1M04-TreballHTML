@@ -547,6 +547,315 @@ button {
 }
 
 /* ==========================================================
+   PÀGINA PRINCIPAL: ANIMACIONS I SECCIONS NOVES
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. INTERRUPTOR DEL HERO (checkbox + :checked, sense JavaScript)
+   El checkbox és el primer fill del .hero. El selector "~" afecta
+   els germans que vénen DESPRÉS (la foto i el SVG).
+   ---------------------------------------------------------- */
+
+/* Checkbox amagat visualment, però accessible amb teclat */
+.hero__check {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* El label és el botó visible, a dalt a l'esquerra del hero */
+.hero__interruptor {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;                               /* Per sobre de la foto, el SVG i la capa fosca */
+    padding: 8px 16px;
+    color: var(--groc);
+    font-size: 1.1rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--groc);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+/* El text de l'estat canvia amb CSS segons si el checkbox està marcat */
+.hero__interruptor::after {
+    content: ": desactivada";
+}
+
+.hero__check:checked + .hero__interruptor::after {
+    content: ": activada";
+}
+
+.hero__interruptor:hover {
+    transform: scale(1.05);
+}
+
+/* Animació activada: el botó es veu groc ple */
+.hero__check:checked + .hero__interruptor {
+    background-color: var(--groc);
+    color: var(--negre);
+}
+
+/* Contorn blanc quan s'arriba amb el teclat */
+.hero__check:focus-visible + .hero__interruptor {
+    outline: 3px solid var(--blanc);
+    outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------
+   2. ANIMACIÓ DE LA FOTO DEL HERO: zoom lent (@keyframes)
+   ---------------------------------------------------------- */
+@keyframes hero-zoom {
+    from { transform: scale(1); }
+    to   { transform: scale(1.15); }
+}
+
+.hero__imatge {
+    animation: hero-zoom 22s ease-in-out infinite alternate;
+}
+
+/* ----------------------------------------------------------
+   3. ANIMACIÓ VECTORIAL SVG: llamp que es dibuixa i s'omple
+   Es fa amb stroke-dashoffset (el traçat es "dibuixa") i fill-opacity
+   (l'interior s'omple al final). L'estat base és el llamp complet;
+   l'animació parteix del llamp buit i el dibuixa.
+   ---------------------------------------------------------- */
+@keyframes llamp-dibuixa {
+    0%   { stroke-dashoffset: 100; fill-opacity: 0; }
+    55%  { stroke-dashoffset: 0;   fill-opacity: 0; }
+    80%  { stroke-dashoffset: 0;   fill-opacity: 1; }
+    100% { stroke-dashoffset: 0;   fill-opacity: 1; }
+}
+
+.hero__llamp {
+    position: absolute;
+    top: 64px;
+    right: clamp(16px, 6vw, 80px);
+    z-index: 1;                               /* Per sobre de la capa fosca del hero */
+    width: clamp(70px, 14vw, 170px);
+    height: auto;
+    filter: drop-shadow(0 0 12px rgba(255, 238, 0, 0.6)); /* Resplendor groc */
+    pointer-events: none;                     /* No bloqueja clics al que hi ha a sota */
+}
+
+.hero__llamp path {
+    fill: var(--groc);
+    fill-opacity: 1;
+    stroke: var(--groc);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;                    /* Una sola ratlla de 100 unitats (tot el traçat) */
+    stroke-dashoffset: 0;
+    animation: llamp-dibuixa 4s ease-in-out infinite alternate;
+}
+
+/* ----------------------------------------------------------
+   4. QUAN L'INTERRUPTOR ESTÀ DESMARCAT (animació desactivada)
+   - La foto es POSA EN PAUSA (animation-play-state) i manté la posició.
+   - El llamp es mostra sencer i quiet (animation: none).
+   ---------------------------------------------------------- */
+.hero__check:not(:checked) ~ .hero__imatge {
+    animation-play-state: paused;
+}
+
+.hero__check:not(:checked) ~ .hero__llamp path {
+    animation: none;
+}
+
+/* ----------------------------------------------------------
+   5. ANIMACIONS LLIGADES AL SCROLL (scroll-driven animations)
+   Només s'apliquen en navegadors que les suporten; als altres
+   tot es veu normal, sense animar.
+   ---------------------------------------------------------- */
+
+/* Barra de progrés: oculta per defecte */
+.progres {
+    display: none;
+}
+
+@keyframes progres-creix {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* Aparició des de baix (targetes) */
+@keyframes puja {
+    from { opacity: 0; transform: translateY(50px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Entrada de la caràtula: ve de l'esquerra girant una mica */
+@keyframes apareix-lateral {
+    from { opacity: 0; transform: translateX(-80px) rotate(-6deg); }
+    to   { opacity: 1; transform: translateX(0) rotate(0deg); }
+}
+
+@supports (animation-timeline: scroll()) {
+
+    /* Barra de progrés: creix de 0 a 100% d'ample segons el scroll de TOTA la pàgina */
+    .progres {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 200;                         /* Per sobre del header sticky */
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--groc), var(--taronja-vermell));
+        transform-origin: 0 50%;              /* Creix cap a la dreta des de l'esquerra */
+        pointer-events: none;
+        animation: progres-creix linear both;
+        animation-timeline: scroll(root);     /* L'animació avança amb el scroll de la pàgina */
+    }
+
+    /* Caràtula de la promo: anima mentre ENTRA a la pantalla (view()) */
+    .promo__caratula {
+        animation: apareix-lateral linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+    }
+
+    /* Targetes de novetats i d'"Explora": pugen mentre entren a la pantalla */
+    .novetats .targeta,
+    .acces {
+        animation: puja linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+    }
+
+    /* Si l'usuari ha marcat "Pausar animacions", les animacions de scroll NO es
+       pausen: si es congelessin abans d'entrar, les targetes quedarien invisibles. */
+    body:has(#pausa-animacions:checked) .progres,
+    body:has(#pausa-animacions:checked) .promo__caratula,
+    body:has(#pausa-animacions:checked) .novetats .targeta,
+    body:has(#pausa-animacions:checked) .acces {
+        animation-play-state: running;
+    }
+}
+
+/* ----------------------------------------------------------
+   6. SECCIÓ "EXPLORA METALLICA" (una targeta per cada pàgina)
+   ---------------------------------------------------------- */
+.acces-seccions {
+    padding: 56px 0;
+    background-color: var(--gris-fosc);
+}
+
+.acces-seccions h2 {
+    margin-bottom: 28px;
+    color: var(--groc);
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+}
+
+/* Graella: 1 columna en mòbil.
+   minmax(0, 1fr) evita que el contingut ampliï la columna. */
+.acces__graella {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+/* Tauleta: 2 columnes */
+@media (min-width: 600px) {
+    .acces__graella {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Escriptori: 4 columnes */
+@media (min-width: 1100px) {
+    .acces__graella {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Cada targeta d'accés */
+.acces {
+    position: relative;                       /* Perquè l'enllaç estès (::after) es limiti a la targeta */
+    padding: 24px;
+    background-color: var(--negre);
+    border: 3px solid var(--gris-clar);
+    border-radius: 10px;
+    /* Es fa servir la propietat "translate" (i no "transform") perquè l'animació
+       de scroll ja fa servir "transform" i les dues propietats no es trepitgen. */
+    transition: translate 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* HOVER i FOCUS: la targeta puja una mica, la vora es posa groga i té resplendor */
+.acces:hover,
+.acces:focus-within {
+    translate: 0 -6px;
+    border-color: var(--groc);
+    box-shadow: 0 0 20px 3px rgba(255, 238, 0, 0.35);
+}
+
+.acces h3 {
+    margin-bottom: 10px;
+    font-size: 1.7rem;
+}
+
+.acces p {
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+    line-height: 1.4;
+}
+
+.acces__enllac {
+    color: var(--groc);
+    font-size: 1.2rem;
+    text-decoration: underline;
+}
+
+/* Enllaç estès: el ::after cobreix tota la targeta, així tota ella és clicable */
+.acces__enllac::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* El contorn de focus es dibuixa a tota la targeta, no només al text */
+.acces__enllac:focus-visible {
+    outline: none;
+}
+
+.acces:has(.acces__enllac:focus-visible) {
+    outline: 3px solid var(--blanc);
+    outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------
+   7. MENYS MOVIMENT (accessibilitat) per a la pàgina principal
+   Les animacions lligades al scroll ignoren la durada, així que
+   aquí es desactiven directament.
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .hero__imatge,
+    .hero__llamp path,
+    .promo__caratula,
+    .novetats .targeta,
+    .acces {
+        animation: none !important;
+    }
+
+    /* Sense animació, la barra de progrés quedaria plena: millor amagar-la */
+    .progres {
+        display: none !important;
+    }
+
+    .acces {
+        transition: none;
+    }
+
+    .acces:hover,
+    .acces:focus-within {
+        translate: none;
+    }
+}
+
+/* ==========================================================
    MÚSICA
    ========================================================== */
 .musica {
@@ -1556,5 +1865,106 @@ footer {
 
     .camp__error {
         animation: none !important;
+    }
+}
+
+/* ==========================================================
+   CONTROLS D'EFECTES (checkbox + :checked)
+   ========================================================== */
+
+/* Barra amb els dos interruptors */
+.efectes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 32px;
+    background-color: var(--gris-fosc);
+    border-bottom: 1px solid var(--gris-clar);
+}
+
+/* Els checkbox estan amagats però continuen sent accessibles amb teclat */
+.efectes__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+/* El label és el botó visible */
+.efectes__interruptor {
+    padding: 8px 18px;
+    color: var(--groc);
+    font-size: 1.1rem;
+    border: 2px solid var(--groc);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.efectes__interruptor:hover {
+    transform: scale(1.05);
+}
+
+/* Interruptor activat (checkbox marcat): fons groc */
+.efectes__input:checked + .efectes__interruptor {
+    background-color: var(--groc);
+    color: var(--negre);
+}
+
+/* Contorn blanc quan s'arriba amb el teclat */
+.efectes__input:focus-visible + .efectes__interruptor {
+    outline: 3px solid var(--blanc);
+    outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------
+   EFECTE 1: PAUSAR LES ANIMACIONS (animation-play-state)
+   Si el checkbox està marcat, totes les animacions de la
+   pàgina es congelen. En desmarcar-lo, continuen des d'on
+   s'havien aturat. Es fa servir "body:has(...)" perquè els
+   elements animats no són germans del checkbox.
+   ---------------------------------------------------------- */
+body:has(#pausa-animacions:checked) *,
+body:has(#pausa-animacions:checked) *::before,
+body:has(#pausa-animacions:checked) *::after {
+    animation-play-state: paused;
+}
+
+/* Altre ús d'animation-play-state: el zoom del carrusel es
+   pausa mentre el ratolí és a sobre i es reprèn en sortir. */
+.carrusel:hover .carrusel__diapositiva img {
+    animation-play-state: paused;
+}
+
+/* ----------------------------------------------------------
+   EFECTE 2: MODE NEÓ
+   Si el checkbox està marcat, els títols s'il·luminen amb un
+   resplendor que pulsa (animació "neo").
+   ---------------------------------------------------------- */
+@keyframes neo {
+    from { text-shadow: 0 0 4px var(--groc), 0 0 10px var(--groc-taronja); }
+    to   { text-shadow: 0 0 10px var(--groc), 0 0 30px var(--taronja); }
+}
+
+body:has(#mode-neo:checked) h1,
+body:has(#mode-neo:checked) h2 {
+    animation: neo 2.4s ease-in-out infinite alternate;
+}
+
+/* ----------------------------------------------------------
+   MENYS MOVIMENT: regla global (accessibilitat)
+   Cobreix TOTES les animacions i transicions de la web
+   (incloent el vinil de Música i el mode neó). Ha d'anar
+   l'últim de tot perquè sobreescrigui la resta.
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
